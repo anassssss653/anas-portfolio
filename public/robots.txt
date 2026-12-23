@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://anas-portfolio-pi-eight.vercel.app/sitemap.xml
