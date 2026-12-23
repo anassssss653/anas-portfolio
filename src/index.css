@@ -3019,3 +3019,1373 @@ a:focus-visible {
   .portrait-orbit-text { display: none; }
   .portrait-side-tag { right: -14px; }
 }
+
+
+/* =========================================================
+   ANAS MOTORSPORT FOUNDATION — PHASE 1
+   Design system: carbon black / racing red / pit-lane silver
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --race-bg: #0b0b0d;
+  --race-panel: #121215;
+  --race-panel-2: #19191d;
+  --race-red: #e10600;
+  --race-red-bright: #ff3028;
+  --race-white: #f1f0eb;
+  --race-muted: #a4a4a8;
+  --race-line: rgba(255,255,255,.13);
+  --race-font-display: 'Archivo Black', Impact, sans-serif;
+  --race-font-mono: 'DM Mono', monospace;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--race-white);
+  background: var(--race-bg);
+  scroll-behavior: smooth;
+}
+
+html, body, #root {
+  min-height: 100%;
+  background: var(--race-bg);
+}
+
+body {
+  color: var(--race-white);
+  background-color: var(--race-bg);
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgba(225,6,0,.12), transparent 48%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: auto, 42px 42px, 42px 42px;
+  background-position: center top, center top, center top;
+  overflow-x: hidden;
+}
+
+::selection {
+  color: #fff;
+  background: var(--race-red);
+}
+
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.scroll-progress {
+  background: var(--race-red) !important;
+  height: 3px !important;
+  box-shadow: 0 0 14px rgba(225,6,0,.65);
+  z-index: 1000 !important;
+}
+
+/* Pit-lane navigation */
+.navbar {
+  height: 76px;
+  padding: 0 6%;
+  color: var(--race-white);
+  background: rgba(11,11,13,.88);
+  border-bottom: 1px solid var(--race-line);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  color: var(--race-white);
+  font-family: var(--race-font-display);
+  font-size: 25px;
+  letter-spacing: -.06em;
+}
+.brand span { color: var(--race-red); }
+.nav-center { color: #929298; letter-spacing: 2px; }
+.menu-link {
+  color: var(--race-white);
+  border: 1px solid rgba(225,6,0,.65);
+  padding: 12px 16px;
+  background: linear-gradient(110deg, rgba(225,6,0,.13), transparent);
+  letter-spacing: 1.5px;
+}
+.menu-link:hover {
+  color: #fff;
+  background: var(--race-red);
+  gap: 14px;
+}
+
+/* Global section language */
+.section {
+  position: relative;
+  padding: 112px 8%;
+  background: transparent;
+}
+.section-label {
+  color: var(--race-red) !important;
+  letter-spacing: 2.5px;
+  font-size: 10px;
+}
+.hero, .about, .skills, .behind, .journey, .footer {
+  color: var(--race-white);
+}
+.hero {
+  min-height: 760px;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(225,6,0,.10), transparent 34%),
+    linear-gradient(180deg, rgba(255,255,255,.012), transparent 65%);
+}
+.hero-top, .hero-bottom, .eyebrow, .hero-mini-info,
+.title-small, .portrait-number, .portrait-label, .portrait-coordinate,
+.portrait-side-tag, .hero-side, .about-details span, .skills-kicker,
+.behind-kicker, .journey-kicker, .footer-bottom {
+  color: var(--race-muted);
+}
+.title-wrap h1 {
+  color: var(--race-white);
+  text-shadow: 0 8px 50px rgba(0,0,0,.35);
+  letter-spacing: -.095em;
+}
+.title-symbol, .skull-symbol { color: var(--race-red); }
+.title-small { letter-spacing: 3px; }
+.hero-3d-scene { opacity: .42; }
+.hero-orbit { border-color: rgba(225,6,0,.24) !important; }
+.hero-orbit-core, .hero-orbit-dot { background: var(--race-red) !important; }
+.hero-intro h2 { color: var(--race-white); }
+.hero-intro p, .about-text p, .footer-description { color: #aaaab0; }
+.status-dot, .availability-dot, .journey-live-dot, .behind-live-dot {
+  background: var(--race-red) !important;
+  box-shadow: 0 0 0 4px rgba(225,6,0,.15), 0 0 16px rgba(225,6,0,.45);
+}
+.red-dot, .about-content h2 span, .signature,
+.skills-heading h2 span, .projects-heading h2 span,
+.footer h2 span, .skills-heading-mark, .side-star {
+  color: var(--race-red) !important;
+}
+.discover {
+  color: var(--race-white);
+  border-color: var(--race-red);
+}
+.discover:hover { color: var(--race-red-bright); }
+.portrait-backdrop { background: var(--race-red) !important; }
+.portrait-frame {
+  background: #1b1b20;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 18px 18px 0 rgba(225,6,0,.13), 0 24px 70px rgba(0,0,0,.45);
+}
+.portrait-frame img {
+  filter: grayscale(100%) contrast(1.16) brightness(.92);
+}
+.portrait-stamp {
+  background: var(--race-red);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.25);
+}
+.portrait-corner { border-color: var(--race-red) !important; }
+.portrait-orbit-text { color: rgba(241,240,235,.62); }
+.hero-bottom { border-color: var(--race-line); }
+
+/* Racing ticker */
+.ticker {
+  background: var(--race-red);
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-bottom: 1px solid rgba(0,0,0,.35);
+}
+.ticker-track span { color: #fff; letter-spacing: .02em; }
+.ticker-track b { color: rgba(20,0,0,.7); }
+
+/* About / skills / garage / journey panels */
+.about, .behind, .journey {
+  background: linear-gradient(180deg, #101014, #0b0b0d);
+}
+.about-content h2, .skills-heading h2, .projects-heading h2,
+.behind-heading h2, .journey-heading h2, .footer h2 {
+  color: var(--race-white);
+}
+.about-icon {
+  color: var(--race-red);
+  border-color: rgba(225,6,0,.55);
+  background: rgba(225,6,0,.06);
+}
+.about-details, .about-details div,
+.skills-list, .skill-item, .journey-track,
+.journey-item, .footer-bottom {
+  border-color: var(--race-line) !important;
+}
+.about-details strong { color: var(--race-white); }
+.skill-item {
+  color: var(--race-white);
+  background: rgba(255,255,255,.012);
+}
+.skill-item:hover {
+  background: rgba(225,6,0,.10);
+  padding-left: 22px;
+}
+.skill-item strong { color: var(--race-white); }
+.skill-item > span:first-child, .skill-category { color: #888890; }
+.skill-item > svg { color: var(--race-red); }
+.skills-note { color: var(--race-muted); }
+.skill-card {
+  background: linear-gradient(145deg, #19191e, #101014) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: var(--race-white) !important;
+}
+.skill-card:hover {
+  border-color: rgba(225,6,0,.75) !important;
+  box-shadow: 0 18px 45px rgba(225,6,0,.12) !important;
+}
+.skill-glyph, .skill-card-dot { color: var(--race-red) !important; }
+.skills-controls button,
+.skills-controls [role="button"] {
+  border-color: rgba(255,255,255,.18);
+}
+.behind-photo-frame {
+  border-color: rgba(255,255,255,.16) !important;
+  box-shadow: 14px 16px 0 rgba(225,6,0,.16), 0 25px 60px rgba(0,0,0,.38) !important;
+}
+.behind-photo-sticker { background: var(--race-red) !important; color: #fff !important; }
+.journey-marker { background: var(--race-red) !important; box-shadow: 0 0 0 5px rgba(225,6,0,.14); }
+.journey-phase { color: var(--race-red) !important; }
+
+/* Projects retain their demos and case-study structure */
+.projects {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(225,6,0,.12), transparent 35%),
+    #101014;
+  color: var(--race-white);
+}
+.projects .section-label { color: var(--race-red) !important; }
+.project-list { border-color: var(--race-line); }
+.project-item { border-color: var(--race-line); }
+.project-item::before {
+  background: linear-gradient(105deg, rgba(225,6,0,.10), rgba(255,255,255,.018)) !important;
+}
+.project-number, .project-type, .project-arrow { color: var(--race-red) !important; }
+.project-visual {
+  background: #1b1b20 !important;
+  border-color: rgba(225,6,0,.55) !important;
+  box-shadow: 8px 8px 0 rgba(225,6,0,.20) !important;
+}
+.project-info h3 { color: var(--race-white); }
+.project-info p { color: #aaaab0; }
+.project-tags span { border-color: rgba(255,255,255,.2); color: #d0d0d3; }
+.studio-case-study {
+  background: linear-gradient(145deg, #17171c, #101014) !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+.case-study-heading, .case-study-block h3 { color: var(--race-white); }
+.case-study-cta { background: var(--race-red) !important; color: #fff !important; }
+
+/* Contact / finish line */
+.footer {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(225,6,0,.12), transparent 45%),
+    #0b0b0d;
+}
+.email-link {
+  background: var(--race-red);
+  color: #fff;
+  border: 1px solid var(--race-red);
+}
+.email-link:hover {
+  background: #fff;
+  color: #0b0b0d;
+  border-color: #fff;
+}
+.socials a { color: #c2c2c6; }
+.socials a:hover { color: var(--race-red); }
+
+/* Loader foundation: preserve the existing intro, recolour it for motorsport */
+.portfolio-intro {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(225,6,0,.10), transparent 34%),
+    #0b0b0d !important;
+  color: var(--race-white) !important;
+}
+.portfolio-intro__name { color: var(--race-white) !important; }
+.portfolio-intro__rule { background: var(--race-red) !important; }
+.portfolio-intro__eyebrow, .portfolio-intro__caption,
+.portfolio-intro__index { color: #a4a4a8 !important; }
+
+/* Custom cursor and selection accents */
+.cursor-follower__inner {
+  border-color: var(--race-red) !important;
+  background: rgba(225,6,0,.08) !important;
+}
+::selection { background: var(--race-red); color: #fff; }
+
+/* Tablet and mobile foundation */
+@media (max-width: 900px) {
+  .navbar { padding-inline: 5%; }
+  .section { padding: 88px 6%; }
+}
+@media (max-width: 600px) {
+  .navbar { background: rgba(11,11,13,.94); }
+  .nav-center { display: none; }
+  .hero { background: radial-gradient(ellipse at 50% 45%, rgba(225,6,0,.10), transparent 55%); }
+  .section { padding: 76px 6%; }
+  .portrait-frame { box-shadow: 10px 12px 0 rgba(225,6,0,.16), 0 18px 40px rgba(0,0,0,.4); }
+  .ticker-track span { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
+
+/* PHASE 2 — STARTING GRID HERO + IGNITION INTRO */
+.portfolio-intro { overflow: hidden; }
+.intro-telemetry {
+  position: absolute; left: 50%; top: 50%; aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.09); border-radius: 50%;
+  transform: translate(-50%,-50%); pointer-events: none;
+}
+.intro-telemetry--outer { width: min(72vw, 710px); animation: introOrbit 18s linear infinite; }
+.intro-telemetry--inner { width: min(52vw, 510px); border-color: rgba(225,6,0,.28); border-style: dashed; animation: introOrbit 26s linear infinite reverse; }
+.intro-telemetry--outer::before, .intro-telemetry--inner::before {
+  content: ''; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px;
+  border-radius: 50%; background: var(--race-red); box-shadow: 0 0 18px var(--race-red);
+}
+@keyframes introOrbit { to { rotate: 360deg; } }
+.intro-cross { position:absolute; color:var(--race-red); font:18px 'DM Mono',monospace; opacity:.8; }
+.intro-cross--one { top:20%; left:16%; }
+.intro-cross--two { right:17%; bottom:22%; }
+.intro-loader-track { width:min(210px,55%); height:2px; background:rgba(255,255,255,.16); margin:20px auto 9px; overflow:hidden; }
+.intro-loader-track span { display:block; width:100%; height:100%; background:var(--race-red); transform-origin:left; }
+.intro-loader-status, .intro-side-label { color:#77777d; font:8px 'DM Mono',monospace; letter-spacing:2px; }
+.intro-side-label { position:absolute; left:5%; bottom:28px; writing-mode:vertical-rl; transform:rotate(180deg); }
+.portfolio-intro__name { text-shadow:0 12px 55px rgba(225,6,0,.13); letter-spacing:-.105em; }
+
+.hero { min-height: min(900px, calc(100svh - 72px)); padding-top:28px; padding-bottom:24px; }
+.hero-top, .hero-bottom { color:#898990; }
+.hero-top span:last-child { color:var(--race-red); }
+.title-wrap { margin-top:34px; }
+.title-wrap h1 { color:rgba(241,240,235,.055); font-size:clamp(76px,14.5vw,190px); letter-spacing:-.095em; }
+.title-small { color:#77777d; }
+.skull-symbol { display:none; }
+.hero-content { min-height:440px; grid-template-columns:minmax(220px,.85fr) minmax(280px,1fr) 90px; gap:clamp(18px,4vw,60px); }
+.hero-intro h2 { font-size:clamp(44px,5.4vw,76px); line-height:.9; letter-spacing:-.065em; }
+.hero-intro p { color:#a7a7ad; }
+.hero-intro .eyebrow { color:#c8c8cc; }
+.discover { color:#f1f0eb; border-color:var(--race-red); }
+.hero-mini-info { color:#77777d; }
+.portrait { max-width:390px; height:clamp(340px,39vw,470px); }
+.portrait-backdrop { inset:12px -14px -14px 14px; background:linear-gradient(135deg,#e10600,#690500); clip-path:polygon(8% 0,100% 0,92% 100%,0 94%); }
+.portrait-frame { clip-path:polygon(8% 0,100% 0,92% 100%,0 94%); border:1px solid rgba(255,255,255,.15); box-shadow:0 28px 70px rgba(0,0,0,.48); }
+.portrait-frame img { filter:grayscale(100%) contrast(1.16) brightness(.88); transition:filter .7s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.portrait:hover .portrait-frame img { filter:grayscale(35%) contrast(1.1) brightness(1); transform:scale(1.045); }
+.portrait-stamp { background:var(--race-red); color:#fff; letter-spacing:1px; }
+.portrait-number, .portrait-label, .portrait-coordinate, .portrait-side-tag { color:#b7b7bd; }
+.portrait-side-tag { background:#111116; border:1px solid rgba(255,255,255,.15); }
+.hero-side { color:#85858c; }
+.side-star { color:var(--race-red); }
+.hero-bottom { border-color:var(--race-line); }
+.hero-bottom span:first-child { color:var(--race-red); }
+@media (max-width:900px) {
+  .hero { min-height:auto; }
+  .hero-content { grid-template-columns:1fr 1fr; }
+  .portrait { max-width:340px; }
+}
+@media (max-width:600px) {
+  .hero { padding-top:20px; }
+  .title-wrap { margin-top:30px; }
+  .title-wrap h1 { font-size:15vw; }
+  .hero-content { grid-template-columns:1fr; gap:34px; }
+  .portrait { width:min(88%,340px); height:420px; }
+  .intro-telemetry--outer { width:92vw; }
+  .intro-telemetry--inner { width:70vw; }
+  .intro-side-label { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .intro-telemetry, .intro-telemetry--inner { animation:none !important; }
+  .portrait-frame img { transition:none !important; }
+}
+
+
+/* =========================================================
+   PHASE 3 — THE DRIVER / RACE HISTORY / THE GARAGE
+   Motorsport editorial treatment — Racing Red
+========================================================= */
+.driver-section,
+.race-history-section,
+.garage-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.driver-section {
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(225,6,0,.12), transparent 34%),
+    linear-gradient(135deg, #111116 0%, #0b0b0d 62%, #151519 100%);
+  color: #f1f1f3;
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.driver-section::before,
+.race-history-section::before,
+.garage-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .16;
+  background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(90deg, black, transparent 88%);
+}
+.driver-section .section-label,
+.race-history-section .section-label,
+.garage-section .section-label { color: #a7a7ae; }
+.driver-section .about-topline { color:#a7a7ae; }
+.driver-section .about-topline-line { background:rgba(255,255,255,.2); }
+.driver-section .about-topline b { color:#E10600; }
+.driver-section .about-content h2 { color:#f4f4f5; }
+.driver-section .about-content h2 span { color:#E10600; }
+.driver-section .about-text p { color:#b4b4bc; }
+.driver-section .about-icon { border-color:rgba(255,255,255,.2); color:#E10600; }
+.driver-section .about-details { border-color:rgba(255,255,255,.2); }
+.driver-section .about-details div { border-color:rgba(255,255,255,.13); }
+.driver-section .about-details span { color:#92929a; }
+.driver-section .about-details strong { color:#ededf0; }
+.driver-section .signature { color:#E10600; }
+.driver-section .about-photo-wrap {
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:16px 18px 0 #E10600 !important;
+}
+.driver-section .about-photo-wrap img { filter:grayscale(78%) contrast(1.14) brightness(.9) !important; }
+.driver-section .about-photo-wrap:hover img { filter:grayscale(12%) contrast(1.08) brightness(1) !important; }
+
+.race-history-section {
+  background:#0b0b0d;
+  color:#f1f1f3;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.race-history-section .journey-kicker {
+  color:#E10600;
+  font:500 10px 'DM Mono',monospace;
+  letter-spacing:2px;
+}
+.race-history-section .journey-heading h2 {
+  color:#f4f4f5;
+  font-family:'Archivo Black',sans-serif;
+  letter-spacing:-.065em;
+}
+.race-history-section .journey-heading h2 span { color:#E10600; }
+.race-history-section .journey-intro { color:#a7a7ae; }
+.race-history-section .journey-track {
+  position:relative;
+  border-top:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(90deg,rgba(225,6,0,.055),transparent 48%);
+}
+.race-history-section .journey-track::before {
+  content:"";
+  position:absolute;
+  left:25px;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:linear-gradient(#E10600,rgba(225,6,0,.08));
+}
+.race-history-section .journey-item {
+  border-bottom:1px solid rgba(255,255,255,.14);
+  padding:30px 18px 30px 0;
+  transition:background .3s,padding .3s;
+}
+.race-history-section .journey-item:hover {
+  background:linear-gradient(90deg,rgba(225,6,0,.1),transparent 75%);
+  padding-left:10px;
+}
+.race-history-section .journey-marker {
+  background:#0b0b0d;
+  border:1px solid #E10600;
+  color:#fff;
+  box-shadow:0 0 0 5px rgba(225,6,0,.1);
+}
+.race-history-section .journey-phase {
+  color:#E10600;
+  letter-spacing:2px;
+}
+.race-history-section .journey-copy h3 { color:#f3f3f5; }
+.race-history-section .journey-copy p { color:#a7a7ae; }
+.race-history-section .journey-arrow { color:#E10600; }
+.race-history-section .journey-footnote {
+  color:#a7a7ae;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.race-history-section .journey-live-dot {
+  background:#E10600;
+  box-shadow:0 0 0 5px rgba(225,6,0,.13);
+}
+.journey-heading-period { color:#E10600 !important; }
+
+.garage-section {
+  background:
+    radial-gradient(ellipse at 88% 40%,rgba(225,6,0,.12),transparent 35%),
+    #111116;
+  color:#f1f1f3;
+}
+.garage-section .behind-kicker { color:#E10600; }
+.garage-section .behind-heading h2 { color:#f4f4f5; }
+.garage-section .behind-heading h2 span { color:#E10600; }
+.garage-section .behind-intro { color:#b4b4bc; }
+.garage-section .behind-photo-frame {
+  border:1px solid rgba(255,255,255,.2);
+  background:#18181d;
+  box-shadow:12px 12px 0 rgba(225,6,0,.34);
+}
+.garage-section .behind-photo-frame img {
+  filter:grayscale(68%) contrast(1.12) brightness(.88);
+  transition:filter .5s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.garage-section .behind-photo:hover .behind-photo-frame img {
+  filter:grayscale(0%) contrast(1.05) brightness(1);
+}
+.garage-section .behind-photo-sticker { background:#E10600; }
+.garage-section .behind-photo figcaption { color:#a7a7ae; }
+.garage-section .behind-photo figcaption strong { color:#f2f2f4; }
+.garage-section .behind-photo-index { color:#fff; }
+.garage-section .behind-photo-cross { color:#E10600; }
+.garage-section .behind-footnote {
+  color:#a7a7ae;
+  border-top-color:rgba(255,255,255,.16);
+}
+.garage-section .behind-live-dot { background:#E10600; }
+
+@media (max-width:700px) {
+  .driver-section .about-content h2 { letter-spacing:-.055em; }
+  .race-history-section .journey-track::before { left:18px; }
+  .race-history-section .journey-item { padding-right:4px; }
+  .garage-section .behind-photo-frame { box-shadow:7px 8px 0 rgba(225,6,0,.34); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .race-history-section .journey-item,
+  .garage-section .behind-photo-frame img { transition:none !important; }
+}
+
+
+/* PHASE 4 — UNDER THE HOOD / SKILL TELEMETRY */
+.skills.section {
+  position: relative;
+  overflow: hidden;
+  background: #11110f;
+  color: #eeeae0;
+  isolation: isolate;
+}
+.skills.section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 54px 54px; mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.skills.section .section-label { color: #d52c22; }
+.skills.section .skills-heading h2 { color: #eeeae0; }
+.skills.section .skills-heading-mark { color: #d52c22; }
+.skills.section .skills-heading-mark span { color: #77746d; }
+.skills-telemetry-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin: 38px 0 14px; padding: 12px 14px; border: 1px solid #373630;
+  color: #88847a; font: 8px 'DM Mono', monospace; letter-spacing: 1.6px;
+}
+.telemetry-live { display: inline-flex; align-items: center; gap: 8px; color: #d7d1c5; }
+.telemetry-live i { width: 6px; height: 6px; border-radius: 50%; background: #d52c22; box-shadow: 0 0 12px #d52c22; animation: telemetry-pulse 1.5s ease-in-out infinite; }
+.skills.section .skills-filter { border-color: #45433d; color: #aaa69b; }
+.skills.section .skills-filter:hover, .skills.section .skills-filter.is-active { border-color: #d52c22; color: #fff; background: #d52c22; box-shadow: 3px 3px 0 rgba(213,44,34,.25); }
+.skills.section .skills-filter-count { color: #77746d; }
+.skills.section .skill-card { min-height: 350px; background: #1a1a17; border-color: #383730; color: #eeeae0; box-shadow: 5px 5px 0 rgba(0,0,0,.18); }
+.skills.section .skill-card:hover { background: #20201c; border-color: #d52c22; box-shadow: 8px 10px 0 rgba(213,44,34,.18); }
+.skills.section .skill-card::before { border-color: rgba(213,44,34,.24); }
+.skills.section .skill-card-top, .skills.section .skill-card-bottom { color: #77746d; }
+.skills.section .skill-card-copy p { color: #aaa69b; }
+.skills.section .skill-card:hover .skill-card-copy p { color: #e0dacf; }
+.skills.section .skill-card-bottom { border-color: #393831; }
+.skill-card-signal { display: flex; align-items: end; gap: 3px; height: 13px; margin-left: auto; margin-right: 12px; }
+.skill-card-signal i { display: block; width: 3px; height: 5px; background: #d52c22; opacity: .48; transform-origin: bottom; animation: signal-flicker 1.4s ease-in-out infinite alternate; }
+.skill-card-signal i:nth-child(2) { height: 9px; animation-delay: .15s; }
+.skill-card-signal i:nth-child(3) { height: 13px; animation-delay: .3s; }
+.skill-card-signal i:nth-child(4) { height: 8px; animation-delay: .45s; }
+.skill-card-signal i:nth-child(5) { height: 11px; animation-delay: .6s; }
+.skills.section .skills-note { color: #aaa69b; }
+@keyframes telemetry-pulse { 50% { opacity: .35; box-shadow: 0 0 3px #d52c22; } }
+@keyframes signal-flicker { to { opacity: 1; transform: scaleY(.55); } }
+@media (max-width: 600px) { .skills-telemetry-bar { flex-wrap: wrap; font-size: 7px; } .skills-telemetry-bar span:last-child { display: none; } .skills.section .skill-card { min-height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .telemetry-live i, .skill-card-signal i { animation: none !important; } }
+
+
+/* =========================================================
+   ANAS FORMULA MOTORSPORT — PHASE 1 / IDENTITY SYSTEM
+   Visual foundation only. 3D vehicle scene arrives in Phase 2.
+   ========================================================= */
+:root {
+  --race-bg: #07090d;
+  --race-panel: #10141b;
+  --race-panel-2: #171d27;
+  --race-red: #e10600;
+  --race-red-bright: #ff3028;
+  --race-white: #f4f5f7;
+  --race-muted: #929aa6;
+  --race-line: rgba(226,232,240,.14);
+  --race-font-display: 'Archivo Black', Impact, sans-serif;
+  --race-font-mono: 'DM Mono', monospace;
+}
+
+html, body, #root { background: var(--race-bg) !important; color: var(--race-white); }
+body {
+  background-color: var(--race-bg) !important;
+  background-image:
+    radial-gradient(ellipse at 76% 12%, rgba(225,6,0,.14), transparent 34%),
+    linear-gradient(135deg, transparent 0 49.7%, rgba(255,255,255,.018) 49.8% 50.2%, transparent 50.3%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) !important;
+  background-size: auto, 100% 100%, 48px 48px, 48px 48px !important;
+}
+
+/* Race-control navigation */
+.navbar {
+  background: rgba(7,9,13,.94) !important;
+  border-bottom: 1px solid rgba(255,255,255,.13) !important;
+  min-height: 76px;
+  backdrop-filter: blur(18px);
+}
+.brand { letter-spacing: -.08em; }
+.brand span { color: var(--race-red) !important; }
+.nav-center { color: #8e97a4 !important; }
+.menu-link {
+  border: 1px solid rgba(225,6,0,.65) !important;
+  background: linear-gradient(110deg, rgba(225,6,0,.18), transparent) !important;
+  color: #f4f5f7 !important;
+  font-weight: 700;
+}
+.menu-link:hover { background: var(--race-red) !important; }
+
+/* Starting-grid hero identity */
+.hero {
+  min-height: min(900px, calc(100svh - 76px));
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 72% 50%, rgba(225,6,0,.12), transparent 38%),
+    linear-gradient(110deg, rgba(7,9,13,.98), rgba(11,15,22,.91) 58%, rgba(7,9,13,.98));
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .2;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 34px, rgba(255,255,255,.035) 35px 36px, transparent 37px 70px);
+  mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+}
+.hero-top, .hero-bottom {
+  color: #8d96a3 !important;
+  font: 9px var(--race-font-mono) !important;
+  letter-spacing: 1.7px !important;
+}
+.hero-top span:last-child { color: var(--race-red-bright) !important; }
+.title-wrap { margin-top: 38px !important; }
+.title-wrap h1 {
+  color: #f4f5f7 !important;
+  font-family: var(--race-font-display) !important;
+  letter-spacing: -.105em !important;
+  text-shadow: 0 12px 60px rgba(225,6,0,.13);
+}
+.title-small {
+  color: #aeb5bf !important;
+  letter-spacing: 3px !important;
+}
+.formula-mark {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--race-red) !important;
+  font: italic 900 clamp(48px,7vw,88px)/.8 'Archivo Black', sans-serif !important;
+  letter-spacing: -.1em;
+  text-shadow: 5px 5px 0 rgba(255,255,255,.08), 0 0 30px rgba(225,6,0,.25);
+}
+.formula-mark span {
+  margin-top: -4px;
+  color: #f4f5f7;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+.hero-intro h2 { color: #f4f5f7 !important; }
+.hero-intro p { color: #a5adb8 !important; }
+.eyebrow { color: #b7bec8 !important; }
+.status-dot { background: var(--race-red) !important; box-shadow: 0 0 0 5px rgba(225,6,0,.14), 0 0 16px rgba(225,6,0,.7) !important; }
+.red-dot { color: var(--race-red-bright) !important; }
+.discover {
+  color: #f4f5f7 !important;
+  border-color: var(--race-red) !important;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+.hero-mini-info { color: #818b99 !important; }
+.hero-side { color: #a5adb8 !important; }
+.side-star { color: var(--race-red) !important; text-shadow: 0 0 22px rgba(225,6,0,.35); }
+.hero-bottom { border-color: rgba(255,255,255,.15) !important; }
+
+/* Formula HUD overlay */
+.formula-hero-hud {
+  position: absolute;
+  z-index: 0;
+  inset: 17% 5% 12% auto;
+  width: min(42vw, 570px);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: rgba(220,226,235,.48);
+  font: 8px 'DM Mono', monospace;
+  letter-spacing: 1.6px;
+  opacity: .75;
+}
+.formula-hud-top, .formula-hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  padding-top: 9px;
+}
+.formula-hud-bottom { border-top: 0; border-bottom: 1px solid rgba(255,255,255,.14); padding: 0 0 9px; }
+.formula-hud-number {
+  align-self: flex-end;
+  color: rgba(225,6,0,.13);
+  font: italic 900 clamp(180px,28vw,390px)/.75 'Archivo Black', sans-serif;
+  letter-spacing: -.12em;
+  transform: skewX(-9deg);
+  text-shadow: 1px 1px 0 rgba(255,255,255,.08);
+}
+.hero-3d-scene { opacity: .42 !important; }
+.hero-orbit { border-color: rgba(225,6,0,.24) !important; }
+.hero-orbit-core { background: var(--race-red) !important; box-shadow: 0 0 30px rgba(225,6,0,.7) !important; }
+
+/* Pit-wall ticker */
+.ticker {
+  background: #e10600 !important;
+  color: #fff !important;
+  border-top: 1px solid rgba(255,255,255,.2);
+  border-bottom: 1px solid rgba(0,0,0,.45);
+}
+.ticker-track span { color: #fff !important; letter-spacing: .04em; }
+.ticker-track b { color: #11151c !important; margin-inline: 16px; }
+
+/* Global motorsport section language */
+.section { color: #f4f5f7; }
+.section-label { color: var(--race-red-bright) !important; font: 9px 'DM Mono', monospace !important; letter-spacing: 2.2px !important; }
+.about, .skills, .journey, .behind { background-color: transparent; }
+.about-content h2, .skills-heading h2, .projects-heading h2, .footer h2 { color: #f4f5f7; }
+.about-content h2 span, .skills-heading h2 span, .projects-heading h2 span, .footer h2 span { color: var(--race-red-bright) !important; }
+.about-text p, .projects-heading p, .footer-description { color: #a5adb8 !important; }
+.about-details { border-color: rgba(255,255,255,.16) !important; }
+.about-details div { border-color: rgba(255,255,255,.13) !important; }
+.about-details span { color: #8993a0 !important; }
+.about-details strong { color: #e5e8ed !important; }
+.signature { color: var(--race-red-bright) !important; }
+
+/* Projects, contact and existing demo entry points */
+.projects { background: linear-gradient(180deg, #0d1118, #080a0e) !important; color: #f4f5f7 !important; }
+.projects .section-label { color: #a5adb8 !important; }
+.project-item::before { background: linear-gradient(105deg, #171e29, #0d1118) !important; }
+.project-item { border-color: rgba(255,255,255,.15) !important; }
+.project-info h3 { color: #f4f5f7 !important; }
+.project-info p { color: #a5adb8 !important; }
+.project-tags span { border-color: rgba(255,255,255,.2) !important; color: #c5ccd5 !important; }
+.project-type, .project-number, .project-arrow { color: var(--race-red-bright) !important; }
+.project-visual { border-color: rgba(225,6,0,.55) !important; box-shadow: 8px 8px 0 rgba(225,6,0,.18) !important; }
+.footer {
+  background: radial-gradient(ellipse at 78% 100%, rgba(225,6,0,.15), transparent 38%), #080a0e !important;
+  color: #f4f5f7 !important;
+}
+.footer-bottom { border-color: rgba(255,255,255,.16) !important; color: #8993a0; }
+.email-link { background: var(--race-red) !important; color: #fff !important; }
+.email-link:hover { background: #f4f5f7 !important; color: #080a0e !important; }
+.socials a { color: #c5ccd5 !important; }
+.socials a:hover { color: var(--race-red-bright) !important; }
+
+/* Intro / cursor / focus states */
+.portfolio-intro { background: radial-gradient(circle at 50% 50%, rgba(225,6,0,.15), transparent 38%), #07090d !important; }
+.portfolio-intro__name { color: #f4f5f7 !important; }
+.portfolio-intro__rule { background: var(--race-red) !important; }
+.portfolio-intro__eyebrow, .portfolio-intro__caption, .portfolio-intro__index, .intro-loader-status, .intro-side-label { color: #929aa6 !important; }
+.cursor-follower__inner { border-color: var(--race-red) !important; background: rgba(225,6,0,.08) !important; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--race-red-bright); outline-offset: 4px; }
+::selection { background: var(--race-red); color: #fff; }
+
+@media (max-width: 900px) {
+  .formula-hero-hud { width: 52vw; right: 4%; opacity: .38; }
+  .formula-hud-number { font-size: clamp(150px, 32vw, 280px); }
+}
+@media (max-width: 600px) {
+  .hero { background: radial-gradient(ellipse at 72% 48%, rgba(225,6,0,.12), transparent 48%), #080a0e !important; }
+  .formula-hero-hud { inset: 31% 5% 22% auto; width: 80vw; opacity: .23; }
+  .formula-hud-top, .formula-hud-bottom { font-size: 6px; letter-spacing: .8px; }
+  .formula-hud-number { font-size: 48vw; }
+  .title-wrap { margin-top: 48px !important; }
+  .formula-mark { font-size: 48px !important; }
+  .ticker { padding-block: 13px; }
+  .ticker-track span { font-size: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formula-mark { animation: none !important; }
+}
+
+
+/* =========================================================
+   PHASE 2 — 3D STARTING GRID / FORMULA CAR SCENE
+   Layering correction: the transparent 3D canvas now sits above
+   the portrait so the vehicle is visible in the foreground.
+   ========================================================= */
+.hero { isolation: isolate; overflow: hidden; }
+.formula-car-canvas {
+  position: absolute; z-index: 5; right: 2%; top: 18%; width: min(66vw, 900px);
+  height: min(70vh, 680px); min-height: 390px; pointer-events: none;
+  filter: drop-shadow(0 28px 42px rgba(0,0,0,.48));
+}
+.formula-car-canvas canvas { display: block; width: 100% !important; height: 100% !important; pointer-events: none !important; }
+.car-canvas-caption {
+  position: absolute; z-index: 6; left: 12%; right: 8%; bottom: 5%; display: flex; justify-content: space-between;
+  color: rgba(226,232,240,.62); font: 9px var(--race-font-mono); letter-spacing: 2px; pointer-events: none;
+}
+.hero-3d-scene { z-index: 0; opacity: .35; }
+.formula-hero-hud { z-index: 2; pointer-events: none; }
+.hero-top, .title-wrap, .hero-content, .hero-bottom { position: relative; z-index: 3; }
+.hero-intro { position: relative; z-index: 4; }
+.portrait { position: relative; z-index: 3; }
+@media (max-width: 900px) {
+  .formula-car-canvas { z-index: 2; right: -8%; top: 22%; width: 76vw; height: 48vh; min-height: 300px; opacity: .82; }
+  .hero-content { position: relative; }
+  .portrait { z-index: 4; }
+}
+@media (max-width: 600px) {
+  .formula-car-canvas { z-index: 2; right: -19%; top: 28%; width: 100vw; height: 38vh; min-height: 245px; opacity: .52; }
+  .car-canvas-caption { left: 18%; right: 8%; bottom: 1%; font-size: 7px; }
+  .hero-intro { text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+}
+
+/* =========================================================
+   PHASE 3 — CINEMATIC RACE HISTORY / SCROLL STORY
+   ========================================================= */
+.race-history-section { position: relative; overflow: hidden; }
+.race-history-section::before {
+  content: ""; position: absolute; top: 16%; bottom: 8%; left: max(5%, calc((100% - 1180px)/2));
+  width: 2px; background: linear-gradient(to bottom, transparent, rgba(225,6,0,.85) 12%, rgba(225,6,0,.25) 85%, transparent);
+  box-shadow: 0 0 18px rgba(225,6,0,.28); pointer-events: none;
+}
+.journey-track--animated .journey-item { position: relative; transition: transform .45s ease, border-color .45s ease; }
+.journey-track--animated .journey-item:hover { transform: translateX(9px); }
+.journey-track--animated .journey-marker { box-shadow: 0 0 0 5px rgba(225,6,0,.08), 0 0 24px rgba(225,6,0,.2); }
+.journey-track--animated .journey-item:hover .journey-marker { box-shadow: 0 0 0 8px rgba(225,6,0,.12), 0 0 28px rgba(225,6,0,.45); }
+.journey-track--animated .journey-copy h3 { transition: color .3s ease; }
+.journey-track--animated .journey-item:hover .journey-copy h3 { color: var(--race-red-bright); }
+
+/* =========================================================
+   PHASE 4 — GARAGE / PROJECT REVEALS / PERFORMANCE DETAILS
+   ========================================================= */
+.project-list--garage .project-item { transform-style: preserve-3d; backface-visibility: hidden; }
+.project-list--garage .project-visual { overflow: hidden; background: #0d1118; }
+.project-list--garage .project-visual img { transition: transform .8s cubic-bezier(.2,.75,.25,1), filter .8s ease; }
+.project-list--garage .project-item:hover .project-visual img { transform: scale(1.045); filter: contrast(1.08) saturate(1.08); }
+.project-list--garage .project-number { font-family: var(--race-font-mono); }
+.project-list--garage .project-tags span { border-color: rgba(225,6,0,.35); }
+.skills.section .skill-card { transform-style: preserve-3d; transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease; }
+.skills.section .skill-card:hover { box-shadow: 0 18px 42px rgba(0,0,0,.28), 0 0 0 1px rgba(225,6,0,.25); }
+.skills.section .skill-card-signal i { box-shadow: 0 0 10px rgba(225,6,0,.45); }
+.behind-gallery .behind-photo-frame { transform: translateZ(0); transition: box-shadow .45s ease, filter .45s ease; }
+.behind-gallery .behind-photo:hover .behind-photo-frame { box-shadow: 0 22px 50px rgba(0,0,0,.42), 8px 8px 0 rgba(225,6,0,.65); }
+@media (prefers-reduced-motion: reduce) {
+  .formula-car-canvas { opacity: .35; }
+  .journey-track--animated .journey-item, .project-list--garage .project-visual img,
+  .skills.section .skill-card, .behind-gallery .behind-photo-frame { transition: none !important; }
+}
+
+
+/* =========================================================
+   HERO COMPOSITION BALANCE — keep portrait visible while
+   allowing the 3D Formula car to read clearly on its right.
+   ========================================================= */
+.hero { isolation: isolate; }
+.formula-car-canvas {
+  z-index: 2 !important;
+  right: -2% !important;
+  top: 23% !important;
+  width: min(56vw, 760px) !important;
+  height: min(62vh, 590px) !important;
+  min-height: 340px !important;
+  opacity: .88 !important;
+}
+.hero-content { position: relative; z-index: 3 !important; }
+.hero-intro { position: relative; z-index: 4 !important; }
+.portrait { position: relative; z-index: 5 !important; }
+.portrait-frame, .portrait-frame img { position: relative; z-index: 1; }
+.portrait-backdrop { z-index: 0; }
+.portrait-stamp, .portrait-label, .portrait-number,
+.portrait-coordinate, .portrait-orbit-text, .portrait-corner,
+.portrait-side-tag { z-index: 6; }
+.hero-side { position: relative; z-index: 4; }
+.car-canvas-caption { z-index: 2 !important; opacity: .75; }
+@media (max-width: 900px) {
+  .formula-car-canvas {
+    z-index: 2 !important;
+    right: -12% !important;
+    top: 27% !important;
+    width: 66vw !important;
+    height: 42vh !important;
+    min-height: 280px !important;
+    opacity: .58 !important;
+  }
+  .portrait { z-index: 5 !important; }
+}
+@media (max-width: 600px) {
+  .formula-car-canvas {
+    right: -25% !important;
+    top: 36% !important;
+    width: 92vw !important;
+    height: 32vh !important;
+    min-height: 220px !important;
+    opacity: .32 !important;
+  }
+  .portrait { z-index: 5 !important; }
+}
+
+/* FINAL HERO LAYOUT: keep portrait readable and move the car into its own right-side lane. */
+@media (min-width: 901px) {
+  .formula-car-canvas {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 25% !important;
+    right: -12% !important;
+    width: 52vw !important;
+    height: 58vh !important;
+    min-height: 360px !important;
+    max-height: 620px !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+  }
+  .hero-content { position: relative !important; z-index: 3 !important; }
+  .portrait { position: relative !important; z-index: 5 !important; }
+  .portrait-frame, .portrait-frame img { position: relative !important; z-index: 1 !important; }
+  .portrait-backdrop { z-index: 0 !important; }
+  .portrait-stamp, .portrait-label, .portrait-number,
+  .portrait-coordinate, .portrait-orbit-text, .portrait-corner,
+  .portrait-side-tag { z-index: 6 !important; }
+  .car-canvas-caption { z-index: 2 !important; left: 18% !important; right: 18% !important; }
+}
+@media (max-width: 900px) {
+  .formula-car-canvas {
+    z-index: 1 !important;
+    right: -22% !important;
+    top: 34% !important;
+    width: 78vw !important;
+    height: 38vh !important;
+    min-height: 250px !important;
+    opacity: .52 !important;
+  }
+  .hero-content, .portrait { position: relative !important; z-index: 3 !important; }
+}
+@media (max-width: 600px) {
+  .formula-car-canvas {
+    right: -28% !important;
+    top: 44% !important;
+    width: 90vw !important;
+    height: 30vh !important;
+    min-height: 210px !important;
+    opacity: .28 !important;
+  }
+}
+
+
+/* =========================================================
+   PHASE 5 — THE GARAGE / PROJECT SHOWCASE FINISH
+   ========================================================= */
+.projects.section { position: relative; isolation: isolate; }
+.projects.section::before {
+  content: "GARAGE / 02 MACHINES"; position: absolute; top: 44px; right: 8%;
+  color: rgba(244,245,247,.16); font: 10px var(--race-font-mono); letter-spacing: 3px;
+  pointer-events: none;
+}
+.project-list--garage .project-item {
+  border-top: 1px solid rgba(255,255,255,.16);
+  padding-top: clamp(24px,3vw,42px);
+  padding-bottom: clamp(28px,4vw,54px);
+  transition: border-color .35s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.project-list--garage .project-item:hover { border-color: rgba(225,6,0,.72); transform: translateY(-4px); }
+.project-list--garage .project-visual { border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 65px rgba(0,0,0,.28); }
+.project-list--garage .project-tags span { font-family: var(--race-font-mono); letter-spacing: .08em; }
+.project-list--garage .project-number { color: var(--race-red-bright); }
+.project-list--garage .project-item a, .project-list--garage .project-item button { transition: transform .25s ease, background .25s ease; }
+.project-list--garage .project-item a:hover, .project-list--garage .project-item button:hover { transform: translateY(-2px); }
+
+/* =========================================================
+   PHASE 6 — FINISH LINE / CONTACT / RESPONSIVE POLISH
+   ========================================================= */
+.footer--cinematic { position: relative; isolation: isolate; overflow: hidden; }
+.footer--cinematic::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.018) 18px 19px);
+  mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+  pointer-events: none;
+}
+.footer--cinematic .email-link {
+  display: inline-flex; align-items: center; gap: 18px;
+  border: 1px solid rgba(225,6,0,.65); padding: 16px 22px;
+  background: linear-gradient(105deg, rgba(225,6,0,.2), rgba(225,6,0,.02));
+  transition: gap .3s ease, background .3s ease, transform .3s ease;
+}
+.footer--cinematic .email-link:hover { gap: 28px; background: var(--race-red); transform: translateY(-3px); }
+.footer--cinematic .socials a { transition: color .25s ease, transform .25s ease; }
+.footer--cinematic .socials a:hover { color: #fff !important; transform: translateY(-3px); }
+.footer-bottom { position: relative; z-index: 2; }
+
+/* Hero car has its own right-side lane; portrait remains the foreground subject. */
+.hero { position: relative; isolation: isolate; }
+.formula-car-canvas {
+  position: absolute !important; z-index: 2 !important;
+  top: 19% !important; right: -1% !important;
+  width: min(54vw, 790px) !important; height: min(66vh, 650px) !important;
+  min-height: 390px !important; max-height: 650px !important;
+  opacity: 1 !important; overflow: visible !important;
+  pointer-events: none !important;
+}
+.formula-car-canvas canvas { width: 100% !important; height: 100% !important; }
+.hero-content { position: relative !important; z-index: 3 !important; }
+.hero-intro, .hero-side { position: relative !important; z-index: 4 !important; }
+.portrait { position: relative !important; z-index: 5 !important; }
+.portrait-frame { position: relative !important; z-index: 1 !important; }
+.portrait-frame img { position: relative !important; z-index: 1 !important; }
+.portrait-backdrop { z-index: 0 !important; }
+.portrait-stamp, .portrait-label, .portrait-number, .portrait-coordinate,
+.portrait-orbit-text, .portrait-corner, .portrait-side-tag { z-index: 6 !important; }
+.car-canvas-caption { z-index: 2 !important; opacity: .9 !important; }
+@media (min-width: 901px) {
+  .hero-content { grid-template-columns: minmax(230px,.82fr) minmax(290px,.92fr) 76px !important; }
+  .formula-car-canvas { right: -1% !important; width: 53vw !important; }
+}
+@media (max-width: 900px) {
+  .formula-car-canvas { top: 31% !important; right: -16% !important; width: 72vw !important; height: 42vh !important; min-height: 270px !important; opacity: .62 !important; }
+  .hero-content, .portrait { position: relative !important; z-index: 3 !important; }
+  .portrait { z-index: 5 !important; }
+}
+@media (max-width: 600px) {
+  .formula-car-canvas { top: 42% !important; right: -24% !important; width: 88vw !important; height: 30vh !important; min-height: 205px !important; opacity: .34 !important; }
+  .car-canvas-caption { font-size: 7px !important; left: 20% !important; right: 5% !important; }
+  .projects.section::before { display: none; }
+  .footer--cinematic .socials { flex-wrap: wrap; gap: 14px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-list--garage .project-item, .footer--cinematic .email-link,
+  .footer--cinematic .socials a { transition: none !important; }
+}
+
+
+/* CONSOLIDATED FINAL REFINEMENT — HERO CAR LANE + RACE CIRCUIT */
+/* Remove the old absolute-overlap approach: car now owns a real grid column. */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-content {
+  display: grid !important;
+  grid-template-columns: minmax(205px, .78fr) minmax(245px, .82fr) minmax(300px, 1.18fr) 70px !important;
+  align-items: center !important;
+  gap: clamp(12px, 1.5vw, 24px) !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+.hero-intro { grid-column: 1; position: relative; z-index: 4; }
+.portrait { grid-column: 2; width: 100%; max-width: 360px; height: clamp(340px, 36vw, 440px); justify-self: center; position: relative; z-index: 5; }
+.hero-car-lane {
+  grid-column: 3; grid-row: 1; position: relative; z-index: 2;
+  width: 100%; min-width: 0; height: clamp(300px, 34vw, 440px);
+  display: flex; align-items: center; justify-content: center;
+  overflow: visible;
+}
+.hero-car-lane .formula-car-canvas {
+  position: relative !important; inset: auto !important;
+  width: 100% !important; height: 100% !important;
+  min-height: 0 !important; max-height: none !important;
+  opacity: 1 !important; z-index: 1 !important;
+  overflow: visible !important; pointer-events: none !important;
+}
+.hero-car-lane .formula-car-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
+.hero-car-lane .car-canvas-caption {
+  position: absolute; left: 8%; right: 8%; bottom: 5%; z-index: 2;
+  display: flex; justify-content: space-between; gap: 8px;
+  color: rgba(235,238,244,.72); font: 8px var(--race-font-mono, monospace);
+  letter-spacing: .14em; pointer-events: none;
+}
+.hero-side { grid-column: 4; position: relative; z-index: 4; }
+.hero-3d-scene, .formula-hero-hud { pointer-events: none; }
+
+/* A responsive single-column composition keeps the portrait readable. */
+@media (max-width: 1100px) {
+  .hero-content { grid-template-columns: minmax(210px,.9fr) minmax(245px,1fr) minmax(260px,1.05fr) !important; }
+  .hero-side { display: none !important; }
+  .hero-intro { grid-column: 1; }
+  .portrait { grid-column: 2; }
+  .hero-car-lane { grid-column: 3; }
+}
+@media (max-width: 760px) {
+  .hero-content { grid-template-columns: minmax(0,1fr) !important; gap: 26px !important; }
+  .hero-intro { grid-column: 1; grid-row: 1; }
+  .portrait { grid-column: 1; grid-row: 2; width: min(82%, 340px); height: 390px; }
+  .hero-car-lane { grid-column: 1; grid-row: 3; height: 260px; width: 100%; margin-top: -4px; }
+  .hero-car-lane .formula-car-canvas { width: 100% !important; height: 100% !important; }
+  .hero-car-lane .car-canvas-caption { bottom: 0; }
+}
+@media (max-width: 420px) {
+  .portrait { height: 340px; }
+  .hero-car-lane { height: 220px; }
+}
+
+/* Animated circuit route behind the existing journey milestones. */
+.race-history-section .journey-track { position: relative; isolation: isolate; }
+.journey-circuit {
+  position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%;
+  overflow: visible; opacity: .9; pointer-events: none;
+}
+.journey-circuit-base, .journey-circuit-progress {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.journey-circuit-base { stroke: rgba(225,6,0,.16); stroke-width: 18; }
+.journey-circuit-progress {
+  stroke: rgba(225,6,0,.72); stroke-width: 3;
+  stroke-dasharray: 1 0; filter: drop-shadow(0 0 7px rgba(225,6,0,.42));
+}
+.journey-circuit-node { fill: #090b0f; stroke: #e10600; stroke-width: 3; filter: drop-shadow(0 0 8px rgba(225,6,0,.65)); }
+.race-history-section .journey-item {
+  position: relative; z-index: 1;
+  background: linear-gradient(90deg, rgba(8,10,14,.96), rgba(8,10,14,.76));
+  backdrop-filter: blur(2px);
+}
+.race-history-section .journey-marker {
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 0 0 5px rgba(225,6,0,.1), 0 0 24px rgba(225,6,0,.35);
+}
+@media (max-width: 700px) {
+  .journey-circuit { opacity: .42; }
+  .journey-circuit-base { stroke-width: 11; }
+  .race-history-section .journey-item { background: rgba(8,10,14,.93); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-circuit-progress { stroke-dasharray: none; }
+}
+
+
+/* HERO FINAL POLISH — 2026-12 */
+.hero { overflow: clip !important; }
+.hero .title-wrap { width: 100%; max-width: 100%; }
+.hero .title-wrap h1 { max-width: 100%; }
+.hero-content {
+  grid-template-columns: minmax(245px, .82fr) minmax(255px, .82fr) minmax(340px, 1.18fr) !important;
+  gap: clamp(18px, 2vw, 30px) !important;
+  align-items: center !important;
+}
+.hero-intro { min-width: 0 !important; grid-column: 1 !important; }
+.hero-intro h2 {
+  font-size: clamp(35px, 3.15vw, 49px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.055em !important;
+  white-space: nowrap;
+  margin: 16px 0 !important;
+}
+.hero-intro p { max-width: 310px !important; }
+.portrait {
+  grid-column: 2 !important; grid-row: 1 !important;
+  width: min(100%, 350px) !important;
+  height: clamp(350px, 34vw, 430px) !important;
+  min-width: 0 !important; justify-self: center !important;
+  transform: translateZ(0);
+}
+.portrait-frame { isolation: isolate; }
+.portrait-frame img { display: block; }
+.hero-car-lane {
+  grid-column: 3 !important; grid-row: 1 !important;
+  min-width: 0 !important; width: 100% !important;
+  height: clamp(330px, 34vw, 440px) !important;
+  overflow: hidden !important;
+}
+.hero-car-lane .formula-car-canvas {
+  position: relative !important; inset: auto !important;
+  width: 100% !important; height: 100% !important;
+  min-height: 0 !important; opacity: 1 !important;
+  overflow: hidden !important;
+}
+.hero-car-lane .formula-car-canvas canvas {
+  display: block !important; width: 100% !important; height: 100% !important;
+}
+.hero-car-lane .car-canvas-caption { left: 4% !important; right: 4% !important; bottom: 3% !important; }
+.hero-side { display: none !important; }
+
+@media (max-width: 1180px) and (min-width: 761px) {
+  .hero-content { grid-template-columns: minmax(220px,.9fr) minmax(240px,.95fr) minmax(280px,1.05fr) !important; gap: 14px !important; }
+  .hero-intro h2 { font-size: clamp(32px, 3.3vw, 42px) !important; }
+  .portrait { height: clamp(330px, 37vw, 390px) !important; }
+  .hero-car-lane { height: 340px !important; }
+}
+@media (max-width: 760px) {
+  .hero-content { grid-template-columns: minmax(0,1fr) !important; gap: 24px !important; }
+  .hero-intro { grid-column: 1 !important; grid-row: 1 !important; }
+  .hero-intro h2 { font-size: clamp(42px, 10vw, 58px) !important; white-space: normal; }
+  .portrait { grid-column: 1 !important; grid-row: 2 !important; width: min(82%, 340px) !important; height: 390px !important; }
+  .hero-car-lane { grid-column: 1 !important; grid-row: 3 !important; height: 270px !important; width: 100% !important; }
+}
+@media (max-width: 420px) {
+  .hero-intro h2 { font-size: 42px !important; }
+  .portrait { height: 345px !important; }
+  .hero-car-lane { height: 225px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-car-lane .formula-car-canvas { scroll-behavior: auto; }
+}
+
+
+/* PORTRAIT ALIGNMENT REFINEMENT — DEC 23 */
+@media (min-width: 761px) {
+  .hero-content { align-items: center !important; }
+  .hero .portrait {
+    width: min(100%, 330px) !important;
+    height: clamp(340px, 32vw, 410px) !important;
+    align-self: center !important;
+    justify-self: center !important;
+    margin: 18px 0 0 !important;
+    transform: translateY(8px) !important;
+  }
+  .hero .portrait-frame {
+    transform: rotate(-.6deg) !important;
+    clip-path: polygon(1.5% 0, 100% 1%, 98.5% 100%, 0 99%) !important;
+  }
+  .hero .portrait-backdrop {
+    inset: 8px -9px -9px 9px !important;
+    transform: rotate(1.5deg) !important;
+  }
+  .hero .portrait-stamp { right: -14px !important; top: 24px !important; }
+  .hero .portrait-label { right: 5px !important; bottom: -4px !important; transform: translateY(-2px) !important; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .hero .portrait {
+    width: min(100%, 305px) !important;
+    height: clamp(320px, 35vw, 380px) !important;
+    margin-top: 12px !important;
+  }
+}
+@media (max-width: 760px) {
+  .hero .portrait {
+    width: min(80%, 330px) !important;
+    height: 380px !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  .hero .portrait-frame { transform: rotate(-.5deg) !important; }
+  .hero .portrait-backdrop { transform: rotate(1.5deg) !important; }
+}
+@media (max-width: 420px) {
+  .hero .portrait { height: 335px !important; }
+}
+
+
+/* FINAL HERO DETAIL — CAR SCALE + PORTRAIT LABEL CLEARANCE */
+.hero-car-lane .formula-car-canvas canvas { filter: drop-shadow(0 12px 18px rgba(225, 6, 0, .10)); }
+@media (min-width: 761px) {
+  .hero .portrait-label { bottom: -4px !important; transform: translateY(-2px) !important; }
+}
+
+
+/* PHASE 4 — PERFORMANCE DASHBOARD */
+.performance-section { background:#080a0e !important; color:#f1f1f2 !important; position:relative; overflow:hidden; }
+.performance-section::after { content:""; position:absolute; width:560px; height:560px; right:-240px; top:40px; border-radius:50%; border:1px solid rgba(225,6,0,.13); box-shadow:0 0 0 38px rgba(225,6,0,.025),0 0 0 78px rgba(225,6,0,.02); pointer-events:none; }
+.performance-section .section-label,.performance-section .skills-kicker { color:#e10600 !important; }
+.performance-header { display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; margin-bottom:52px; }
+.performance-title { margin:0 !important; align-items:center !important; }
+.performance-title h2 { font-size:clamp(48px,6.8vw,88px) !important; color:#f3f3f4 !important; }
+.performance-title h2 span { color:#e10600 !important; }
+.performance-intro { max-width:440px; margin-top:20px; color:#a2a4aa; font-size:14px; line-height:1.8; }
+.performance-helmet { width:150px; height:150px; flex:0 0 150px; display:grid; place-content:center; text-align:center; border:1px solid rgba(225,6,0,.5); border-radius:48% 48% 42% 42%; background:radial-gradient(circle at 50% 40%,rgba(225,6,0,.22),rgba(12,14,19,.8) 65%); box-shadow:0 0 45px rgba(225,6,0,.12),inset 0 0 35px rgba(225,6,0,.1); color:#fff; font:700 13px 'DM Mono',monospace; letter-spacing:2px; transform:rotate(8deg); }
+.performance-helmet b { color:#e10600; margin-top:10px; font-size:12px; }
+.performance-stats { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid rgba(225,6,0,.35); border-radius:12px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); padding:24px 12px; }
+.performance-stats>div { display:flex; flex-direction:column; align-items:center; gap:7px; padding:4px 10px; border-right:1px solid rgba(255,255,255,.1); }
+.performance-stats>div:last-child { border:0; }
+.performance-stat-icon { color:#e10600; font-size:22px; }
+.performance-stats strong { font:800 30px 'Archivo Black',sans-serif; }
+.performance-stats small { color:#92949b; font:9px 'DM Mono',monospace; letter-spacing:1px; text-align:center; }
+.performance-console { display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; align-items:center; }
+.performance-gauge { display:flex; flex-direction:column; align-items:center; gap:17px; }
+.performance-gauge-ring { width:205px; aspect-ratio:1; border-radius:50%; padding:13px; background:conic-gradient(from 220deg,#e10600 0deg,#e10600 260deg,rgba(255,255,255,.09) 260deg 280deg,transparent 280deg 360deg); box-shadow:0 0 35px rgba(225,6,0,.12); transform:rotate(-1deg); }
+.performance-gauge-inner { height:100%; border-radius:50%; background:#0b0d11; border:1px solid rgba(255,255,255,.08); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.performance-gauge-inner span { font:800 54px 'Archivo Black',sans-serif; color:#f4f4f5; }
+.performance-gauge-inner small { color:#a3a5ac; font:9px 'DM Mono',monospace; letter-spacing:1.5px; }
+.performance-gauge-caption { color:#92949b; font:9px 'DM Mono',monospace; letter-spacing:1.2px; }
+.performance-gauge-caption i,.performance-status i { display:inline-block; width:6px; height:6px; margin-right:7px; border-radius:50%; background:#e10600; box-shadow:0 0 9px #e10600; }
+.performance-main { min-width:0; }
+.performance-controls { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:18px; }
+.performance-section .skills-filter { border:1px solid #363941; border-radius:7px; padding:11px 14px; background:#11141a; color:#b5b7bd; font:9px 'DM Mono',monospace; letter-spacing:.7px; cursor:pointer; transition:.25s ease; }
+.performance-section .skills-filter:hover,.performance-section .skills-filter.is-active { background:#e10600; border-color:#e10600; color:#fff; box-shadow:0 6px 18px rgba(225,6,0,.18); }
+.performance-section .skills-filter-count { color:#777b84; margin-left:auto; font:10px 'DM Mono',monospace; }
+.performance-skill-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.performance-skill-card { min-width:0; padding:16px; border:1px solid #292d35; border-radius:10px; background:linear-gradient(145deg,#15181e,#0d1015); transition:border-color .25s,transform .25s,box-shadow .25s; }
+.performance-skill-card:hover { border-color:rgba(225,6,0,.7); transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,.24); }
+.performance-skill-top,.performance-skill-bottom { display:flex; align-items:center; justify-content:space-between; color:#777d88; font:8px 'DM Mono',monospace; letter-spacing:1px; }
+.performance-signal { display:flex; align-items:end; gap:3px; height:12px; }
+.performance-signal i { width:3px; height:5px; background:#e10600; opacity:.8; }
+.performance-signal i:nth-child(2) { height:9px; }.performance-signal i:nth-child(3) { height:12px; }
+.performance-skill-identity { display:flex; align-items:center; gap:12px; margin:15px 0 10px; }
+.performance-skill-mark { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border:1px solid rgba(225,6,0,.4); border-radius:8px; color:#ff5148; background:rgba(225,6,0,.08); font:700 11px 'DM Mono',monospace; }
+.performance-skill-identity small { color:#e10600; font:8px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:1px; }
+.performance-skill-identity h3 { margin-top:4px; color:#f2f2f3; font-size:15px; }
+.performance-skill-card>p { min-height:32px; color:#9297a0; font-size:10px; line-height:1.6; }
+.performance-skill-bottom { margin-top:14px; padding-top:11px; border-top:1px solid #292d35; }
+.performance-status { color:#c3c5ca; }
+.performance-status i { width:5px; height:5px; }
+.performance-stack-strip { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:40px; padding:22px 25px; border:1px solid rgba(225,6,0,.38); border-radius:12px; background:linear-gradient(100deg,rgba(225,6,0,.1),rgba(255,255,255,.025) 40%,rgba(225,6,0,.04)); }
+.performance-stack-copy { display:flex; flex-direction:column; gap:6px; min-width:180px; }
+.performance-stack-copy span { color:#e10600; font:8px 'DM Mono',monospace; letter-spacing:1.5px; }
+.performance-stack-copy strong { color:#f1f1f2; font:18px 'Archivo Black',sans-serif; }
+.performance-stack-copy small { color:#92949b; font-size:10px; }
+.performance-stack-tags { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+.performance-stack-tags span { padding:10px 12px; border:1px solid #343943; border-radius:6px; color:#d4d6da; background:#101319; font:9px 'DM Mono',monospace; letter-spacing:.8px; }
+.performance-section .skills-note { color:#8d929b; }
+@media(max-width:950px) { .performance-header { grid-template-columns:1fr; gap:24px; }.performance-console { grid-template-columns:1fr; }.performance-gauge { display:none; }.performance-stack-strip { align-items:flex-start; flex-direction:column; }.performance-stack-tags { justify-content:flex-start; } }
+@media(max-width:600px) { .performance-header { margin-bottom:32px; }.performance-title { align-items:flex-start !important; }.performance-helmet { width:88px; height:88px; flex-basis:88px; font-size:9px; }.performance-stats { padding:16px 4px; }.performance-stats strong { font-size:23px; }.performance-stats small { font-size:7px; }.performance-skill-grid { grid-template-columns:1fr; }.performance-controls { gap:6px; }.performance-section .skills-filter { padding:9px 10px; font-size:8px; }.performance-section .skills-filter-count { width:100%; margin:5px 0 0; }.performance-stack-strip { padding:18px; } }
+@media(prefers-reduced-motion:reduce) { .performance-skill-card { transition:none; } }
+
+
+/* PHASE 5 — THE GARAGE / EDITORIAL PROJECT GRID */
+.garage-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,.9fr); gap:clamp(28px,6vw,90px); align-items:end; margin:38px 0 54px; }
+.garage-intro-copy { max-width:650px; }
+.garage-kicker { display:inline-block; margin-bottom:18px; color:#e10600; font:10px var(--race-font-mono); letter-spacing:2px; }
+.garage-intro-copy h2 { margin:0; color:#f4f5f7; font:clamp(52px,8vw,112px)/.86 var(--race-font-display,inherit); letter-spacing:-.055em; }
+.garage-intro-copy h2 span { color:#e10600; }
+.garage-intro-copy p { max-width:510px; margin:22px 0 0; color:#a5adb8; font-size:clamp(13px,1.2vw,16px); line-height:1.8; }
+.garage-status-panel { min-width:0; padding:22px 24px 18px; border:1px solid rgba(225,6,0,.35); background:linear-gradient(135deg,rgba(225,6,0,.075),rgba(17,20,26,.92) 55%); box-shadow:0 20px 55px rgba(0,0,0,.18); }
+.garage-status-head,.garage-status-foot { display:flex; align-items:center; gap:9px; color:#838995; font:8px var(--race-font-mono); letter-spacing:1.2px; }
+.garage-status-head i { width:6px; height:6px; border-radius:50%; background:#e10600; box-shadow:0 0 10px #e10600; }
+.garage-status-head b { color:#d8dbe0; font-weight:500; }
+.garage-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:26px 0 22px; }
+.garage-stat-grid div { min-width:0; padding-left:14px; border-left:1px solid rgba(255,255,255,.13); }
+.garage-stat-grid strong { display:block; color:#f4f5f7; font:700 clamp(25px,3vw,38px)/1 var(--race-font-display,inherit); }
+.garage-stat-grid small { display:block; margin-top:9px; color:#858b96; font:7px var(--race-font-mono); letter-spacing:.8px; line-height:1.5; }
+.garage-status-foot { justify-content:space-between; padding-top:13px; border-top:1px solid rgba(255,255,255,.1); }
+.garage-grid-label { display:flex; justify-content:space-between; gap:15px; margin-bottom:16px; color:#777e89; font:8px var(--race-font-mono); letter-spacing:1.2px; }
+.project-list--garage .project-item { position:relative; }
+.project-list--garage .project-item::after { content:"PIT LANE / 0"; position:absolute; right:0; top:clamp(24px,3vw,42px); color:rgba(255,255,255,.22); font:8px var(--race-font-mono); letter-spacing:1.2px; pointer-events:none; }
+.project-list--garage .project-item:nth-of-type(2)::after { content:"PIT LANE / 1"; }
+.project-list--garage .project-visual img { filter:saturate(.86) contrast(1.04); }
+.project-list--garage .project-item:hover .project-visual { border-color:rgba(225,6,0,.65); }
+@media(max-width:850px) { .garage-intro { grid-template-columns:1fr; gap:28px; margin:30px 0 40px; }.garage-status-panel { max-width:620px; } }
+@media(max-width:560px) { .garage-intro-copy h2 { font-size:clamp(48px,16vw,78px); }.garage-status-panel { padding:17px; }.garage-stat-grid { gap:6px; }.garage-stat-grid div { padding-left:9px; }.garage-stat-grid small { font-size:6px; }.garage-grid-label { font-size:7px; }.project-list--garage .project-item::after { display:none; } }
+
+
+/* PHASE 6 — THE FINISH LINE / CONTACT FINALE */
+.footer--cinematic { background: radial-gradient(ellipse at 78% 34%,rgba(225,6,0,.10),transparent 34%), #090b0f !important; }
+.footer-race-meta { display:flex; flex-wrap:wrap; gap:10px 25px; margin-top:22px; color:#777f8c; font:8px var(--race-font-mono); letter-spacing:1.25px; }
+.footer-race-meta span + span { padding-left:22px; border-left:1px solid rgba(255,255,255,.16); }
+.finish-line { position:absolute; z-index:1; top:0; left:0; right:0; height:9px; overflow:hidden; background:repeating-linear-gradient(90deg,#f2f2f2 0 22px,#111 22px 44px); opacity:.8; }
+.finish-line::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(225,6,0,.95),transparent); transform:translateX(-100%); animation:finishSweep 5s ease-in-out infinite; }
+.finish-line span { position:absolute; right:clamp(20px,6vw,90px); top:15px; color:rgba(255,255,255,.35); font:8px var(--race-font-mono); letter-spacing:2px; }
+.finish-line i { position:absolute; right:clamp(20px,6vw,90px); top:28px; width:48px; height:2px; background:#e10600; box-shadow:0 0 12px #e10600; }
+@keyframes finishSweep { 0%,15% { transform:translateX(-100%); } 65%,100% { transform:translateX(100%); } }
+.footer--cinematic .footer-social-heading { margin-top:56px; color:#e10600; font:9px var(--race-font-mono); letter-spacing:2px; }
+.footer--cinematic .socials { margin-top:18px; }
+.footer--cinematic .footer-bottom { padding-top:22px; gap:18px; font:8px var(--race-font-mono); letter-spacing:1px; }
+.footer--cinematic .footer-bottom a { display:inline-flex; align-items:center; gap:8px; }
+.footer--cinematic .footer-bottom a::before { content:""; width:20px; height:1px; background:#e10600; }
+@media(max-width:700px) {
+  .footer-race-meta { gap:9px 12px; font-size:7px; }
+  .footer-race-meta span + span { padding-left:12px; }
+  .footer--cinematic .footer-social-heading { margin-top:42px; }
+  .finish-line span,.finish-line i { right:22px; }
+}
+@media(prefers-reduced-motion:reduce) { .finish-line::after { animation:none !important; } }

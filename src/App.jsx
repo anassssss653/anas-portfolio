@@ -1,5 +1,9 @@
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, Suspense, lazy, useEffect, useMemo, useState, useRef } from "react";
+
+const FormulaCarScene = lazy(() => import("./FormulaCarScene.jsx"));
+const DemoDashboard = lazy(() => import("./DemoDashboard.jsx"));
+const AutoMartDemo = lazy(() => import("./AutoMartDemo.jsx"));
 import { motion, AnimatePresence, useScroll, useSpring, useMotionValue } from "framer-motion";
 import {
   ArrowDown, ArrowUpRight, Mail, Code2, Sparkles,
@@ -7,6 +11,15 @@ import {
   Wallet, TrendingUp, IndianRupee, Search, Plus,
   UserRound, CalendarCheck, CheckCircle2, LogOut
 } from "lucide-react";
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" },
+  },
+};
 
 const skills = [
   ["01", "HTML & CSS", "Frontend"],
@@ -47,38 +60,7 @@ const projects = [
       { src: "/images/automart-features.webp", label: "Why AutoMart" },
     ],
   },
-];const demoBills = [
-  { id: "INV-1001", name: "Aarav Sharma", service: "Hair Styling", amount: 1500, status: "Paid" },
-  { id: "INV-1002", name: "Riya Kapoor", service: "Hair Colour", amount: 3500, status: "Paid" },
-  { id: "INV-1003", name: "Kabir Khan", service: "Hair Cut", amount: 500, status: "Pending" },
-  { id: "INV-1004", name: "Meera Singh", service: "Facial", amount: 2000, status: "Paid" },
 ];
-
-const demoStaff = [
-  { name: "Priya", role: "Senior Stylist", status: "Present", time: "10:05 AM" },
-  { name: "Arjun", role: "Hair Stylist", status: "Present", time: "10:12 AM" },
-  { name: "Neha", role: "Beauty Expert", status: "Present", time: "10:20 AM" },
-  { name: "Rahul", role: "Assistant", status: "Absent", time: "—" },
-];
-
-const demoExpenses = [
-  { name: "Electricity Bill", category: "Utilities", amount: 2500 },
-  { name: "Hair Products", category: "Inventory", amount: 4200 },
-  { name: "Maintenance", category: "Maintenance", amount: 1000 },
-];
-
-const reveal = {
-  hidden: { opacity: 0, y: 35 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
-  },
-};
-
-const money = (value) =>
-  "₹" + value.toLocaleString("en-IN");
-
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -129,820 +111,6 @@ function CursorFollower() {
   );
 }
 
-function DemoDashboard() {
-  const [tab, setTab] = useState("Dashboard");
-  const [search, setSearch] = useState("");
-  const [bills, setBills] = useState(demoBills);
-  const [staff, setStaff] = useState(demoStaff);
-  const [expenses, setExpenses] = useState(demoExpenses);
-  const [customers, setCustomers] = useState([
-    ...new Set(demoBills.map((bill) => bill.name)),
-  ]);
-  const [showBillForm, setShowBillForm] = useState(false);
-  const [showCustomerForm, setShowCustomerForm] = useState(false);
-  const [showExpenseForm, setShowExpenseForm] = useState(false);
-  const [billForm, setBillForm] = useState({
-    name: "", service: "Hair Cut", amount: "", status: "Paid",
-  });
-  const [customerName, setCustomerName] = useState("");
-  const [expenseForm, setExpenseForm] = useState({
-    name: "", category: "Products & Inventory", amount: "",
-  });
-  const [notice, setNotice] = useState("");
-
-  const navItems = [
-    { name: "Dashboard", icon: LayoutDashboard },
-    { name: "Bills", icon: Receipt },
-    { name: "Customers", icon: UserRound },
-    { name: "Staff", icon: Users },
-    { name: "Expenses", icon: Wallet },
-  ];
-
-  const money = (value) => "₹" + Number(value || 0).toLocaleString("en-IN");
-  const paidRevenue = bills
-    .filter((bill) => bill.status === "Paid")
-    .reduce((sum, bill) => sum + Number(bill.amount), 0);
-  const pendingPayments = bills
-    .filter((bill) => bill.status === "Pending")
-    .reduce((sum, bill) => sum + Number(bill.amount), 0);
-  const totalExpenses = expenses.reduce(
-    (sum, expense) => sum + Number(expense.amount), 0
-  );
-  const netProfit = paidRevenue - totalExpenses;
-  const presentStaff = staff.filter((person) => person.status === "Present").length;
-
-  const filteredBills = bills.filter((bill) =>
-    `${bill.name} ${bill.id} ${bill.service}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
-
-  const demoCard = {
-    background: "#fff",
-    color: "#173c2b",
-    padding: "20px",
-    borderRadius: "15px",
-    minWidth: 0,
-  };
-
-  const heading = {
-    fontSize: "13px",
-    color: "#748078",
-    marginBottom: "12px",
-  };
-
-  const buttonStyle = (active) => ({
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    width: "100%",
-    padding: "13px",
-    border: "none",
-    borderRadius: "9px",
-    background: active ? "#e8d6a5" : "transparent",
-    color: active ? "#173c2b" : "#d1ddd5",
-    fontWeight: 700,
-    cursor: "pointer",
-    textAlign: "left",
-    fontSize: "13px",
-    marginBottom: "4px",
-  });
-
-  const tableStyle = {
-    width: "100%",
-    borderCollapse: "collapse",
-    fontSize: "12px",
-    textAlign: "left",
-  };
-
-  const cellStyle = {
-    padding: "14px 10px",
-    borderBottom: "1px solid #e9eee9",
-    color: "#43534a",
-    whiteSpace: "nowrap",
-  };
-
-  const inputStyle = {
-    width: "100%",
-    minWidth: 0,
-    boxSizing: "border-box",
-    border: "1px solid #dce4dc",
-    borderRadius: "8px",
-    padding: "11px 12px",
-    background: "#fff",
-    color: "#173c2b",
-    fontSize: "12px",
-    outlineColor: "#367c52",
-  };
-
-  const primaryButton = {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "7px",
-    border: "none",
-    borderRadius: "8px",
-    padding: "11px 14px",
-    background: "#164a32",
-    color: "#fff",
-    fontSize: "11px",
-    fontWeight: 800,
-    cursor: "pointer",
-  };
-
-  const secondaryButton = {
-    ...primaryButton,
-    background: "#e8f2e9",
-    color: "#164a32",
-  };
-
-  const formGrid = {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))",
-    gap: "10px",
-    marginTop: "15px",
-    padding: "15px",
-    background: "#f7f9f6",
-    border: "1px solid #e5ebe4",
-    borderRadius: "10px",
-  };
-
-  const showNotice = (message) => {
-    setNotice(message);
-    window.setTimeout(() => setNotice(""), 2600);
-  };
-
-  const createBill = (event) => {
-    event.preventDefault();
-    const amount = Number(billForm.amount);
-    const name = billForm.name.trim();
-    if (!name || !billForm.service || !Number.isFinite(amount) || amount <= 0) {
-      showNotice("Please enter valid bill details.");
-      return;
-    }
-    const nextNumber = 1001 + bills.length;
-    const nextBill = {
-      id: `INV-${nextNumber}`,
-      name,
-      service: billForm.service,
-      amount,
-      status: billForm.status,
-    };
-    setBills((current) => [nextBill, ...current]);
-    setCustomers((current) =>
-      current.some((customer) => customer.toLowerCase() === name.toLowerCase())
-        ? current
-        : [...current, name]
-    );
-    setBillForm({ name: "", service: "Hair Cut", amount: "", status: "Paid" });
-    setShowBillForm(false);
-    showNotice("Demo bill generated successfully!");
-  };
-
-  const addCustomer = (event) => {
-    event.preventDefault();
-    const name = customerName.trim();
-    if (!name) return;
-    if (customers.some((customer) => customer.toLowerCase() === name.toLowerCase())) {
-      showNotice("This customer is already in the demo list.");
-      return;
-    }
-    setCustomers((current) => [...current, name]);
-    setCustomerName("");
-    setShowCustomerForm(false);
-    showNotice("Customer added to demo!");
-  };
-
-  const addExpense = (event) => {
-    event.preventDefault();
-    const amount = Number(expenseForm.amount);
-    if (!expenseForm.name.trim() || !Number.isFinite(amount) || amount <= 0) {
-      showNotice("Please enter a valid expense.");
-      return;
-    }
-    setExpenses((current) => [
-      { ...expenseForm, name: expenseForm.name.trim(), amount },
-      ...current,
-    ]);
-    setExpenseForm({ name: "", category: "Products & Inventory", amount: "" });
-    setShowExpenseForm(false);
-    showNotice("Demo expense added!");
-  };
-
-  const toggleAttendance = (staffName) => {
-    setStaff((current) =>
-      current.map((person) => {
-        if (person.name !== staffName) return person;
-        if (person.status === "Present") {
-          return { ...person, status: "Absent", time: "Checked out" };
-        }
-        return {
-          ...person,
-          status: "Present",
-          time: new Date().toLocaleTimeString("en-IN", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-        };
-      })
-    );
-    showNotice(`${staffName}'s attendance updated in demo.`);
-  };
-
-  return (
-    <div style={{
-      background: "#f2f5f0",
-      borderRadius: "14px",
-      overflow: "hidden",
-      color: "#173c2b",
-      minHeight: "500px",
-      display: "grid",
-      gridTemplateColumns: "190px minmax(0,1fr)",
-    }}>
-      <aside style={{
-        background: "#103524",
-        color: "#fff",
-        padding: "22px 12px",
-      }}>
-        <div style={{
-          fontSize: "19px",
-          fontWeight: 900,
-          letterSpacing: "3px",
-          padding: "5px 8px",
-        }}>
-          ✂ STUDIO7
-        </div>
-        <div style={{
-          fontSize: "9px",
-          letterSpacing: "2px",
-          color: "#a8c4b0",
-          margin: "5px 8px 30px",
-        }}>
-          DEMO WORKSPACE
-        </div>
-
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.name}
-              onClick={() => {
-                setTab(item.name);
-                setSearch("");
-                setShowBillForm(false);
-                setShowCustomerForm(false);
-                setShowExpenseForm(false);
-              }}
-              style={buttonStyle(tab === item.name)}
-            >
-              <Icon size={17} />
-              {item.name}
-            </button>
-          );
-        })}
-
-        <div style={{
-          marginTop: "35px",
-          padding: "12px 8px",
-          borderTop: "1px solid #315541",
-          fontSize: "10px",
-          lineHeight: 1.8,
-          color: "#a8c4b0",
-        }}>
-          <span style={{ color: "#8ee5a9" }}>●</span> DEMO BRANCH
-          <br />
-          Sample data only
-        </div>
-      </aside>
-
-      <div style={{ minWidth: 0, padding: "22px" }}>
-        <div style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "10px",
-          flexWrap: "wrap",
-          marginBottom: "25px",
-        }}>
-          <div>
-            <div style={{
-              fontSize: "9px",
-              letterSpacing: "2px",
-              color: "#819087",
-            }}>
-              STUDIO7 / DEMO
-            </div>
-            <h2 style={{ fontSize: "23px", marginTop: "5px" }}>{tab}</h2>
-          </div>
-          <span style={{
-            background: "#dcece0",
-            color: "#21643e",
-            borderRadius: "20px",
-            padding: "9px 13px",
-            fontSize: "10px",
-            fontWeight: 800,
-          }}>
-            DEMO MODE
-          </span>
-        </div>
-
-        {notice && (
-          <div role="status" style={{
-            padding: "11px 14px",
-            borderRadius: "8px",
-            background: "#e1f1e5",
-            color: "#21643e",
-            fontSize: "12px",
-            fontWeight: 700,
-            marginBottom: "15px",
-          }}>
-            <CheckCircle2 size={15} style={{ verticalAlign: "middle", marginRight: 7 }} />
-            {notice}
-          </div>
-        )}
-
-        {tab === "Dashboard" && (
-          <>
-            <div style={{
-              background: "linear-gradient(110deg,#164a32,#357b50)",
-              borderRadius: "13px",
-              padding: "23px",
-              color: "white",
-              marginBottom: "18px",
-            }}>
-              <h3 style={{ fontSize: "20px" }}>Welcome to Studio7 Demo 👋</h3>
-              <p style={{ fontSize: "12px", marginTop: "8px", opacity: .85 }}>
-                Live figures update when you create bills or add expenses.
-              </p>
-            </div>
-
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))",
-              gap: "12px",
-            }}>
-              {[
-                ["Paid Revenue", money(paidRevenue), IndianRupee],
-                ["Bills Generated", String(bills.length), Receipt],
-                ["Customers", String(customers.length), Users],
-                ["Pending Payments", money(pendingPayments), TrendingUp],
-                ["Total Expenses", money(totalExpenses), Wallet],
-                ["Net Profit", money(netProfit), TrendingUp],
-              ].map(([label, value, Icon]) => (
-                <div key={label} style={demoCard}>
-                  <Icon size={20} color="#367c52" />
-                  <p style={{ ...heading, marginTop: "15px" }}>{label}</p>
-                  <strong style={{ fontSize: "23px" }}>{value}</strong>
-                </div>
-              ))}
-            </div>
-
-            <div style={{
-              ...demoCard,
-              marginTop: "15px",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(130px,1fr))",
-              gap: "12px",
-            }}>
-              <div>
-                <strong>Staff on duty</strong>
-                <p style={{ fontSize: "22px", fontWeight: 800, marginTop: "8px" }}>
-                  {presentStaff} / {staff.length}
-                </p>
-              </div>
-              <div>
-                <strong>Quick actions</strong>
-                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "10px" }}>
-                  <button style={primaryButton} onClick={() => setTab("Bills")}>
-                    <Plus size={14} /> New Bill
-                  </button>
-                  <button style={secondaryButton} onClick={() => setTab("Expenses")}>
-                    <Wallet size={14} /> Add Expense
-                  </button>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {tab === "Bills" && (
-          <div style={{ ...demoCard, overflow: "hidden" }}>
-            <div style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "12px",
-              marginBottom: "18px",
-            }}>
-              <strong>Invoice History</strong>
-              <button style={primaryButton} onClick={() => setShowBillForm((value) => !value)}>
-                <Plus size={15} /> Generate Bill
-              </button>
-            </div>
-
-            {showBillForm && (
-              <form onSubmit={createBill} style={formGrid}>
-                <input
-                  style={inputStyle}
-                  placeholder="Customer name"
-                  value={billForm.name}
-                  onChange={(e) => setBillForm({ ...billForm, name: e.target.value })}
-                  required
-                />
-                <select
-                  style={inputStyle}
-                  value={billForm.service}
-                  onChange={(e) => setBillForm({ ...billForm, service: e.target.value })}
-                >
-                  {["Hair Cut", "Hair Styling", "Hair Colour", "Facial", "Manicure", "Pedicure", "Makeup"].map((service) => (
-                    <option key={service}>{service}</option>
-                  ))}
-                </select>
-                <input
-                  style={inputStyle}
-                  type="number"
-                  min="1"
-                  placeholder="Amount (₹)"
-                  value={billForm.amount}
-                  onChange={(e) => setBillForm({ ...billForm, amount: e.target.value })}
-                  required
-                />
-                <select
-                  style={inputStyle}
-                  value={billForm.status}
-                  onChange={(e) => setBillForm({ ...billForm, status: e.target.value })}
-                >
-                  <option>Paid</option>
-                  <option>Pending</option>
-                </select>
-                <button type="submit" style={primaryButton}>Save Demo Bill</button>
-                <button type="button" style={secondaryButton} onClick={() => setShowBillForm(false)}>Cancel</button>
-              </form>
-            )}
-
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              border: "1px solid #dce4dc",
-              padding: "10px",
-              borderRadius: "8px",
-              margin: "15px 0",
-            }}>
-              <Search size={16} />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search customer, service or invoice..."
-                style={{
-                  border: "none",
-                  outline: "none",
-                  width: "100%",
-                  background: "transparent",
-                  color: "#173c2b",
-                  fontSize: "12px",
-                }}
-              />
-            </div>
-
-            <div style={{ overflowX: "auto" }}>
-              <table style={tableStyle}>
-                <thead>
-                  <tr>
-                    {["Invoice", "Customer", "Service", "Amount", "Status"].map((x) => (
-                      <th key={x} style={{ ...cellStyle, color: "#173c2b" }}>{x}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredBills.map((bill) => (
-                    <tr key={bill.id}>
-                      <td style={cellStyle}>{bill.id}</td>
-                      <td style={cellStyle}>{bill.name}</td>
-                      <td style={cellStyle}>{bill.service}</td>
-                      <td style={cellStyle}>{money(bill.amount)}</td>
-                      <td style={cellStyle}>
-                        <span style={{
-                          color: bill.status === "Paid" ? "#23844a" : "#b87824",
-                          fontWeight: 700,
-                        }}>
-                          {bill.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {filteredBills.length === 0 && (
-                <p style={{ padding: "20px", fontSize: "12px" }}>No matching invoices.</p>
-              )}
-            </div>
-          </div>
-        )}
-
-        {tab === "Customers" && (
-          <div style={demoCard}>
-            <div style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "10px",
-              flexWrap: "wrap",
-            }}>
-              <div>
-                <h3>Customer Directory</h3>
-                <p style={{ ...heading, marginTop: "6px" }}>
-                  {customers.length} fictional customers in this demo
-                </p>
-              </div>
-              <button style={primaryButton} onClick={() => setShowCustomerForm((value) => !value)}>
-                <Plus size={15} /> Add Customer
-              </button>
-            </div>
-
-            {showCustomerForm && (
-              <form onSubmit={addCustomer} style={formGrid}>
-                <input
-                  style={inputStyle}
-                  placeholder="Enter customer name"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  required
-                />
-                <button type="submit" style={primaryButton}>Save Customer</button>
-                <button type="button" style={secondaryButton} onClick={() => setShowCustomerForm(false)}>Cancel</button>
-              </form>
-            )}
-
-            <div style={{ marginTop: "12px" }}>
-              {customers.map((customer, index) => (
-                <div key={`${customer}-${index}`} style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  padding: "13px 0",
-                  borderBottom: "1px solid #e9eee9",
-                }}>
-                  <div style={{
-                    width: "34px",
-                    height: "34px",
-                    borderRadius: "50%",
-                    background: "#e8f2e9",
-                    display: "grid",
-                    placeItems: "center",
-                    fontWeight: 800,
-                    color: "#21643e",
-                  }}>
-                    {customer.charAt(0).toUpperCase()}
-                  </div>
-                  <strong style={{ fontSize: "13px" }}>{customer}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {tab === "Staff" && (
-          <div style={demoCard}>
-            <h3 style={{ marginBottom: "5px" }}>Staff Attendance</h3>
-            <p style={heading}>Use the buttons to simulate check-in and check-out.</p>
-            {staff.map((person) => (
-              <div key={person.name} style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "10px",
-                flexWrap: "wrap",
-                padding: "15px 0",
-                borderBottom: "1px solid #e9eee9",
-              }}>
-                <div>
-                  <strong style={{ fontSize: "14px" }}>{person.name}</strong>
-                  <p style={{ fontSize: "11px", color: "#748078", marginTop: "4px" }}>
-                    {person.role}
-                  </p>
-                </div>
-                <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                }}>
-                  <div style={{ textAlign: "right" }}>
-                    <strong style={{
-                      color: person.status === "Present" ? "#23844a" : "#b87824",
-                      fontSize: "12px",
-                    }}>
-                      {person.status}
-                    </strong>
-                    <p style={{ fontSize: "11px", color: "#748078", marginTop: "4px" }}>
-                      {person.time}
-                    </p>
-                  </div>
-                  <button
-                    style={person.status === "Present" ? secondaryButton : primaryButton}
-                    onClick={() => toggleAttendance(person.name)}
-                  >
-                    {person.status === "Present" ? <><LogOut size={14} /> Check-out</> : <><CalendarCheck size={14} /> Check-in</>}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {tab === "Expenses" && (
-          <div style={demoCard}>
-            <div style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "10px",
-              flexWrap: "wrap",
-              marginBottom: "18px",
-            }}>
-              <h3>Expense Management</h3>
-              <button style={primaryButton} onClick={() => setShowExpenseForm((value) => !value)}>
-                <Plus size={15} /> Add Expense
-              </button>
-            </div>
-            <div style={{
-              background: "#e8f2e9",
-              padding: "18px",
-              borderRadius: "10px",
-              marginBottom: "15px",
-            }}>
-              <p style={heading}>Total Demo Expenses</p>
-              <strong style={{ fontSize: "28px" }}>{money(totalExpenses)}</strong>
-            </div>
-
-            {showExpenseForm && (
-              <form onSubmit={addExpense} style={formGrid}>
-                <input
-                  style={inputStyle}
-                  placeholder="Expense name"
-                  value={expenseForm.name}
-                  onChange={(e) => setExpenseForm({ ...expenseForm, name: e.target.value })}
-                  required
-                />
-                <select
-                  style={inputStyle}
-                  value={expenseForm.category}
-                  onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-                >
-                  {["Rent", "Electricity", "Staff Salary", "Products & Inventory", "Maintenance", "Marketing", "Water Bill", "Other"].map((category) => (
-                    <option key={category}>{category}</option>
-                  ))}
-                </select>
-                <input
-                  style={inputStyle}
-                  type="number"
-                  min="1"
-                  placeholder="Amount (₹)"
-                  value={expenseForm.amount}
-                  onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
-                  required
-                />
-                <button type="submit" style={primaryButton}>Save Expense</button>
-                <button type="button" style={secondaryButton} onClick={() => setShowExpenseForm(false)}>Cancel</button>
-              </form>
-            )}
-
-            {expenses.map((expense, index) => (
-              <div key={`${expense.name}-${index}`} style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: "10px",
-                padding: "16px 0",
-                borderBottom: "1px solid #e9eee9",
-              }}>
-                <div>
-                  <strong style={{ fontSize: "13px" }}>{expense.name}</strong>
-                  <p style={{ fontSize: "11px", color: "#748078", marginTop: "4px" }}>
-                    {expense.category}
-                  </p>
-                </div>
-                <strong>{money(expense.amount)}</strong>
-              </div>
-            ))}
-          </div>
-        )}
-
-        <p style={{
-          fontSize: "10px",
-          color: "#89958c",
-          marginTop: "22px",
-          textAlign: "center",
-        }}>
-          DEMONSTRATION ONLY · ALL DATA IS FICTIONAL · CHANGES RESET ON REFRESH
-        </p>
-      </div>
-    </div>
-  );
-}
-
-
-const demoCars = [
-  { id: 1, name: "Hyundai Creta", year: 2022, fuel: "Petrol", transmission: "Automatic", km: "28,000 km", price: 1250000, brand: "Hyundai", tag: "POPULAR" },
-  { id: 2, name: "Honda City", year: 2021, fuel: "Petrol", transmission: "Manual", km: "34,500 km", price: 890000, brand: "Honda", tag: "GREAT VALUE" },
-  { id: 3, name: "Maruti Baleno", year: 2023, fuel: "Petrol", transmission: "Manual", km: "16,000 km", price: 720000, brand: "Maruti", tag: "LOW RUNNING" },
-  { id: 4, name: "Toyota Innova Crysta", year: 2020, fuel: "Diesel", transmission: "Manual", km: "52,000 km", price: 1480000, brand: "Toyota", tag: "FAMILY PICK" },
-  { id: 5, name: "Kia Seltos", year: 2022, fuel: "Diesel", transmission: "Automatic", km: "31,000 km", price: 1375000, brand: "Kia", tag: "FEATURED" },
-  { id: 6, name: "Tata Nexon", year: 2021, fuel: "Petrol", transmission: "Manual", km: "39,000 km", price: 785000, brand: "Tata", tag: "CERTIFIED" },
-];
-
-function AutoMartDemo() {
-  const [search, setSearch] = useState("");
-  const [brand, setBrand] = useState("All");
-  const [sort, setSort] = useState("featured");
-  const [selectedCar, setSelectedCar] = useState(null);
-  const [saved, setSaved] = useState([]);
-
-  const formatPrice = (amount) => "₹" + amount.toLocaleString("en-IN");
-  let visibleCars = demoCars.filter((car) => {
-    const matchesSearch = `${car.name} ${car.brand} ${car.fuel}`.toLowerCase().includes(search.toLowerCase());
-    return matchesSearch && (brand === "All" || car.brand === brand);
-  });
-  if (sort === "low") visibleCars = [...visibleCars].sort((a, b) => a.price - b.price);
-  if (sort === "high") visibleCars = [...visibleCars].sort((a, b) => b.price - a.price);
-  if (sort === "new") visibleCars = [...visibleCars].sort((a, b) => b.year - a.year);
-
-  const fieldStyle = {
-    width: "100%", boxSizing: "border-box", padding: "12px 13px",
-    border: "1px solid #dbe1eb", borderRadius: "9px", background: "#fff",
-    color: "#172033", fontSize: "13px", outlineColor: "#2563eb",
-  };
-
-  return (
-    <div style={{ color: "#172033", background: "#f5f7fb", borderRadius: "12px", overflow: "hidden" }}>
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", padding: "17px 20px", color: "#fff", background: "#080d19" }}>
-        <strong style={{ fontSize: "20px" }}>🚘 AutoMart</strong>
-        <span style={{ color: "#a9bad7", fontSize: "11px", letterSpacing: "1.5px" }}>PRE-OWNED CARS · DEMO STORE</span>
-      </header>
-      <section style={{ padding: "clamp(20px,4vw,34px)", color: "#fff", background: "linear-gradient(110deg,#07101f,#142b4d 65%,#0c1423)" }}>
-        <div style={{ color: "#69a8ff", fontSize: "10px", letterSpacing: "3px", fontWeight: 800 }}>DRIVE YOUR NEXT CHAPTER</div>
-        <h2 style={{ margin: "12px 0 8px", fontSize: "clamp(25px,4vw,40px)", lineHeight: 1.08 }}>Find a car that feels like <span style={{ color: "#3985ff" }}>yours.</span></h2>
-        <p style={{ margin: 0, color: "#c2ccdc", fontSize: "13px" }}>Explore sample listings, search by model and compare prices.</p>
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "22px" }}>
-          {[["06","Sample listings"],["06","Brands & models"],["100%","Demo data"]].map(([value,label]) => <div key={label} style={{ minWidth: "105px", padding: "10px 13px", border: "1px solid #34435b", borderRadius: "9px", background: "#ffffff0b" }}><strong style={{ display: "block", fontSize: "20px" }}>{value}</strong><span style={{ color: "#aebbd0", fontSize: "10px" }}>{label}</span></div>)}
-        </div>
-      </section>
-      <section style={{ padding: "20px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(155px,1fr))", gap: "10px", marginBottom: "18px" }}>
-          <input aria-label="Search cars" placeholder="Search make or model..." value={search} onChange={(e) => setSearch(e.target.value)} style={fieldStyle} />
-          <select aria-label="Filter by brand" value={brand} onChange={(e) => setBrand(e.target.value)} style={fieldStyle}>
-            {["All","Hyundai","Honda","Maruti","Toyota","Kia","Tata"].map((item) => <option key={item}>{item}</option>)}
-          </select>
-          <select aria-label="Sort cars" value={sort} onChange={(e) => setSort(e.target.value)} style={fieldStyle}>
-            <option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="new">Newest year</option>
-          </select>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
-          <strong style={{ fontSize: "16px" }}>Available cars <span style={{ color: "#718096", fontWeight: 400 }}>({visibleCars.length})</span></strong>
-          <span style={{ fontSize: "10px", color: "#718096" }}>SAMPLE INVENTORY</span>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: "13px" }}>
-          {visibleCars.map((car, index) => (
-            <article key={car.id} style={{ overflow: "hidden", border: "1px solid #e1e6ef", borderRadius: "12px", background: "#fff" }}>
-              <div style={{ height: "112px", display: "grid", placeItems: "center", position: "relative", color: "#dce8fa", background: ["linear-gradient(135deg,#172b48,#3d5f8d)","linear-gradient(135deg,#242c39,#68798d)","linear-gradient(135deg,#263c37,#66877c)"][index % 3] }}>
-                <span style={{ fontSize: "52px", filter: "drop-shadow(0 8px 5px #0006)" }}>🚘</span>
-                <span style={{ position: "absolute", left: "10px", top: "10px", padding: "5px 7px", borderRadius: "4px", background: "#ffffffeb", color: "#1d3558", fontSize: "9px", fontWeight: 800 }}>{car.tag}</span>
-                <button onClick={() => setSaved((current) => current.includes(car.id) ? current.filter((id) => id !== car.id) : [...current, car.id])} aria-label="Save car" style={{ position: "absolute", right: "9px", top: "8px", border: 0, borderRadius: "50%", width: "29px", height: "29px", cursor: "pointer", background: "#ffffffeb", color: "#1d3558" }}>{saved.includes(car.id) ? "♥" : "♡"}</button>
-              </div>
-              <div style={{ padding: "13px" }}>
-                <div style={{ color: "#718096", fontSize: "10px" }}>{car.year} · {car.km}</div>
-                <h3 style={{ margin: "5px 0 8px", fontSize: "16px" }}>{car.name}</h3>
-                <div style={{ color: "#68758a", fontSize: "11px" }}>{car.fuel} · {car.transmission}</div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginTop: "13px" }}>
-                  <strong style={{ fontSize: "17px" }}>{formatPrice(car.price)}</strong>
-                  <button onClick={() => setSelectedCar(car)} style={{ padding: "8px 10px", border: 0, borderRadius: "7px", color: "#fff", background: "#1762db", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>View details</button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        {visibleCars.length === 0 && <p style={{ padding: "30px", textAlign: "center", color: "#718096" }}>No cars match your search. Try another model or brand.</p>}
-        <p style={{ margin: "18px 0 2px", textAlign: "center", color: "#8792a3", fontSize: "10px" }}>DEMO ONLY · FICTIONAL VEHICLE LISTINGS · NO REAL BOOKINGS OR PAYMENTS</p>
-      </section>
-      {selectedCar && (
-        <div onClick={() => setSelectedCar(null)} style={{ position: "fixed", inset: 0, zIndex: 1200, display: "grid", placeItems: "center", padding: "18px", background: "#050914b8" }}>
-          <div onClick={(event) => event.stopPropagation()} style={{ width: "min(100%,420px)", padding: "22px", borderRadius: "14px", background: "#fff", color: "#172033" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <strong style={{ fontSize: "19px" }}>{selectedCar.name}</strong>
-              <button onClick={() => setSelectedCar(null)} style={{ border: 0, background: "#edf1f7", borderRadius: "50%", width: "30px", height: "30px", cursor: "pointer" }}>✕</button>
-            </div>
-            <p style={{ color: "#1762db", fontSize: "22px", fontWeight: 800 }}>{formatPrice(selectedCar.price)}</p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "12px" }}>
-              {[["Year",selectedCar.year],["Fuel",selectedCar.fuel],["Transmission",selectedCar.transmission],["Driven",selectedCar.km]].map(([label,value]) => <div key={label} style={{ padding: "11px", background: "#f3f6fa", borderRadius: "8px" }}><span style={{ display: "block", color: "#758197", fontSize: "10px" }}>{label}</span><strong>{value}</strong></div>)}
-            </div>
-            <p style={{ marginTop: "15px", color: "#718096", fontSize: "11px" }}>This is a sample listing for portfolio demonstration. No real seller or vehicle transaction is connected.</p>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Magnetic({ children, className = "" }) {
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -972,13 +140,14 @@ function Magnetic({ children, className = "" }) {
   );
 }
 
+
 function App() {
   const [demoType, setDemoType] = useState(null);
   const [showIntro, setShowIntro] = useState(true);
   const [skillFilter, setSkillFilter] = useState("ALL");
 
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setShowIntro(false), 2100);
+    const introTimer = window.setTimeout(() => setShowIntro(false), 2600);
     return () => window.clearTimeout(introTimer);
   }, []);
 
@@ -998,12 +167,15 @@ function App() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <span className="portfolio-intro__eyebrow">INDEPENDENT DEVELOPER / INDIA</span>
+              <span className="portfolio-intro__eyebrow">MOTORSPORT MINDSET / DEVELOPER</span>
               <div className="portfolio-intro__name">ANAS<span>.</span></div>
               <div className="portfolio-intro__rule"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.05, delay: 0.25, ease: "easeInOut" }} /></div>
-              <span className="portfolio-intro__caption">DESIGN · DEVELOP · CREATE</span>
+              <span className="portfolio-intro__caption">CODE · CREATE · REPEAT</span>
+              <div className="intro-loader-track"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.8, delay: .35, ease: "easeInOut" }} /></div>
+              <span className="intro-loader-status">IGNITION SEQUENCE / READY</span>
             </motion.div>
             <span className="portfolio-intro__index">PORTFOLIO — 2026</span>
+            <span className="intro-side-label">INDEPENDENT DEVELOPER / INDIA</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -1020,10 +192,10 @@ function App() {
       {/* NAVBAR */}
       <nav className="navbar">
         <a href="#home" className="brand">
-          MA<span>®</span>
+          ANAS<span>®</span>
         </a>
         <div className="nav-center">
-          INDEPENDENT DEVELOPER / INDIA
+          MOTORSPORT MINDSET / DEVELOPER
         </div>
         <Magnetic>
           <a href="#contact" className="menu-link magnetic-target">
@@ -1041,21 +213,27 @@ function App() {
           <span className="hero-orbit-dot" />
           <span className="hero-orbit-core" />
         </div>
+        <div className="formula-hero-hud" aria-hidden="true">
+          <div className="formula-hud-top"><span>FIA / INSPIRED DESIGN</span><span>ANAS RACING DIVISION</span></div>
+          <div className="formula-hud-number">01</div>
+          <div className="formula-hud-bottom"><span>PRECISION IN EVERY PIXEL</span><span>DELHI / INDIA</span></div>
+        </div>
         <div className="hero-top">
           <span>PORTFOLIO — MMXXVI</span>
-          <span>CREATIVE / FULL STACK DEVELOPER</span>
+          <span>FORMULA MOTORSPORT / FULL STACK DEVELOPER</span>
         </div>
 
         <div className="title-wrap">
           <h1>PORTFOLIO</h1>
           <motion.span
-            className="title-symbol skull-symbol"
-            animate={{ rotate: [0, 12, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity }}
+            className="title-symbol skull-symbol formula-mark"
+            animate={{ y: [0, -7, 0], rotate: [0, -4, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            aria-label="Formula racing mark"
           >
-            ☠
+            F<span>01</span>
           </motion.span>
-          <span className="title-small">THE CREATIVE ARCHIVE</span>
+          <span className="title-small">THE FORMULA DIGITAL GARAGE</span>
         </div>
 
         <div className="hero-content">
@@ -1076,9 +254,9 @@ function App() {
             </h2>
 
             <p>
-              I turn ideas into digital experiences.
-              Building creative things for the web,
-              one line of code at a time.
+              Developer by craft. Motorsport mind by passion.
+              I build digital experiences with the precision,
+              curiosity and energy of a race team.
             </p>
 
             <a href="#projects" className="discover">
@@ -1111,6 +289,10 @@ function App() {
             <span className="portrait-side-tag">BUILD / BREAK / REPEAT</span>
           </motion.div>
 
+          <div className="hero-car-lane">
+            <FormulaCarScene />
+          </div>
+
           <div className="hero-side">
             <span>DESIGN</span>
             <motion.span
@@ -1135,19 +317,19 @@ function App() {
         <div className="ticker-track">
           {Array.from({ length: 4 }).map((_, i) => (
             <span key={i}>
-              DESIGN <b>✳</b> DEVELOP <b>✳</b> CREATE <b>✳</b> REPEAT <b>✳</b>
+              FORMULA <b>▧</b> PRECISION <b>▧</b> PERFORMANCE <b>▧</b> FULL THROTTLE <b>▧</b>
             </span>
           ))}
         </div>
       </div>
 
       {/* ABOUT */}
-      <section className="about section" id="about">
-        <div className="section-label">01 / THE INTRODUCTION</div>
+      <section className="about section driver-section" id="about">
+        <div className="section-label">01 / THE DRIVER PROFILE</div>
         <div className="about-topline" aria-hidden="true">
-          <span>BEHIND THE CODE</span>
+          <span>DRIVER PROFILE / ANAS</span>
           <span className="about-topline-line" />
-          <span>EST. IN CURIOSITY <b>✳</b></span>
+          <span>DRIVEN BY CURIOSITY <b>✳</b></span>
         </div>
 
         <div className="about-content">
@@ -1157,7 +339,7 @@ function App() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="eyebrow">A LITTLE ABOUT ME</span>
+            <span className="eyebrow">THE PERSON BEHIND THE WHEEL</span>
             <h2>
               CURIOUS
               <br />
@@ -1331,98 +513,101 @@ function App() {
         </div>
       </section>
 
-      {/* SKILLS */}
-      <section className="skills section" id="skills">
-        <div className="section-label">02 / THE TOOLKIT</div>
+      {/* PHASE 4 — PERFORMANCE DASHBOARD */}
+      <section className="skills section performance-section" id="skills">
+        <div className="section-label">02 / PERFORMANCE DASHBOARD</div>
 
-        <div className="skills-heading">
-          <div>
-            <p className="skills-kicker">TOOLS OF THE TRADE</p>
-            <h2>MY DIGITAL<br /><span>ARSENAL.</span></h2>
+        <div className="performance-header">
+          <div className="skills-heading performance-title">
+            <div>
+              <p className="skills-kicker">SYSTEMS ONLINE / DEVELOPER TELEMETRY</p>
+              <h2>SKILLS &amp;<br /><span>TECH STACK.</span></h2>
+              <p className="performance-intro">My development toolkit, like a race car — a combination of the right parts, tuned through practice and real projects.</p>
+            </div>
+            <div className="performance-helmet" aria-hidden="true"><span>ANAS<br/>RACING</span><b>02</b></div>
           </div>
-          <div className="skills-heading-mark" aria-hidden="true">
-            <Code2 size={62} strokeWidth={1} />
-            <span>BUILD / BREAK / REPEAT</span>
+          <div className="performance-stats">
+            <div><span className="performance-stat-icon">⌘</span><strong>{skills.length.toString().padStart(2, "0")}</strong><small>CORE SKILLS</small></div>
+            <div><span className="performance-stat-icon">▤</span><strong>{projects.length.toString().padStart(2, "0")}</strong><small>FEATURED PROJECTS</small></div>
+            <div><span className="performance-stat-icon">↗</span><strong>04</strong><small>SKILL CATEGORIES</small></div>
           </div>
         </div>
 
-        <div className="skills-controls" role="group" aria-label="Filter skills by category">
-          {["ALL", "Frontend", "Programming", "Backend", "Database"].map((category) => (
-            <button
-              className={`skills-filter ${skillFilter === category ? "is-active" : ""}`}
-              type="button"
-              key={category}
-              aria-pressed={skillFilter === category}
-              onClick={() => setSkillFilter(category)}
-            >
-              {category === "ALL" ? "ALL SKILLS" : category.toUpperCase()}
-            </button>
-          ))}
-          <span className="skills-filter-count">{skills.filter(([, , category]) => skillFilter === "ALL" || category === skillFilter).length.toString().padStart(2, "0")} / 06</span>
+        <div className="performance-console">
+          <div className="performance-gauge" aria-label="Six core skills in the portfolio">
+            <div className="performance-gauge-ring"><div className="performance-gauge-inner"><span>06</span><small>CORE MODULES</small></div></div>
+            <div className="performance-gauge-caption"><i /> SYSTEMS MAPPED</div>
+          </div>
+
+          <div className="performance-main">
+            <div className="performance-controls" role="group" aria-label="Filter skills by category">
+              {["ALL", "Frontend", "Programming", "Backend", "Database"].map((category) => (
+                <button className={`skills-filter ${skillFilter === category ? "is-active" : ""}`} type="button" key={category} aria-pressed={skillFilter === category} onClick={() => setSkillFilter(category)}>
+                  {category === "ALL" ? "ALL SYSTEMS" : category.toUpperCase()}
+                </button>
+              ))}
+              <span className="skills-filter-count">{skills.filter(([, , category]) => skillFilter === "ALL" || category === skillFilter).length.toString().padStart(2, "0")} / 06</span>
+            </div>
+
+            <div className="performance-skill-grid">
+              {skills.filter(([, , category]) => skillFilter === "ALL" || category === skillFilter).map(([number, name, category], index) => {
+                const marks = ["HTML", "JS", "RE", "ND", "EX", "DB"];
+                const descriptions = [
+                  "Responsive structure and styling", "Web logic and interaction", "Component-based interfaces",
+                  "Server-side JavaScript runtime", "APIs and backend application logic", "Database and data modelling"
+                ];
+                return (
+                  <motion.article className="performance-skill-card" key={number} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay: index * 0.06 }}>
+                    <div className="performance-skill-top"><span>{number} / 06</span><span className="performance-signal"><i /><i /><i /></span></div>
+                    <div className="performance-skill-identity"><span className="performance-skill-mark">{marks[Number(number) - 1]}</span><div><small>{category}</small><h3>{name}</h3></div></div>
+                    <p>{descriptions[Number(number) - 1]}</p>
+                    <div className="performance-skill-bottom"><span>IN MY TOOLKIT</span><span className="performance-status"><i /> ACTIVE</span></div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        <div className="skills-showcase">
-          {skills.filter(([, , category]) => skillFilter === "ALL" || category === skillFilter).map(([number, name, category], index) => {
-            const marks = ["</>", "JS", "⚛", "NODE", "API", "DB"];
-            const descriptions = [
-              "Structuring clean, responsive interfaces.",
-              "Bringing logic and interaction to the web.",
-              "Building component-driven user experiences.",
-              "Creating server-side applications and tools.",
-              "Connecting routes, services and application logic.",
-              "Storing and managing application data."
-            ];
-            return (
-              <motion.article
-                className="skill-card"
-                key={number}
-                initial={{ opacity: 0, y: 48, rotateX: -8 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.65, delay: index * 0.09, ease: [0.2, 0.75, 0.25, 1] }}
-                whileHover={{ y: -12, rotate: index % 2 === 0 ? -1 : 1 }}
-              >
-                <div className="skill-card-top">
-                  <span>{number} / 06</span>
-                  <ArrowUpRight size={20} />
-                </div>
-                <div className="skill-glyph" aria-hidden="true">
-                  <span>{marks[index]}</span>
-                  <i />
-                </div>
-                <div className="skill-card-copy">
-                  <span className="skill-category">{category}</span>
-                  <h3>{name}</h3>
-                  <p>{descriptions[index]}</p>
-                </div>
-                <div className="skill-card-bottom">
-                  <span>CORE STACK</span>
-                  <span className="skill-card-dot" />
-                </div>
-              </motion.article>
-            );
-          })}
+        <div className="performance-stack-strip">
+          <div className="performance-stack-copy"><span>THE DIGITAL GARAGE</span><strong>TOOLS I BUILD WITH.</strong><small>From writing code to shipping working applications.</small></div>
+          <div className="performance-stack-tags"><span>REACT</span><span>NODE.JS</span><span>MONGODB</span><span>TAILWIND</span><span>VITE</span><span>GIT</span></div>
         </div>
-
-        <div className="skills-note">
-          <Terminal size={17} />
-          ALWAYS LEARNING. ALWAYS BUILDING.
-        </div>
+        <div className="skills-note"><Terminal size={17} /> ALWAYS LEARNING. ALWAYS BUILDING.</div>
       </section>
 
       {/* MY JOURNEY */}
-      <section className="journey section" id="journey">
-        <div className="section-label">03 / THE JOURNEY</div>
+      <section className="journey section race-history-section" id="journey">
+        <div className="section-label">03 / RACE HISTORY — THE JOURNEY</div>
 
         <div className="journey-heading">
           <div>
-            <p className="journey-kicker">NOT A STRAIGHT LINE. A CONSTANT BUILD.</p>
-            <h2>LEARNING.<br /><span>BUILDING.</span><br />EVOLVING.</h2>
+            <p className="journey-kicker">EVERY LAP TEACHES SOMETHING NEW.</p>
+            <h2>LEARNING.<br /><span>BUILDING.</span><br />EVOLVING<span className="journey-heading-period">.</span></h2>
           </div>
           <p className="journey-intro">Every project starts with a question. Every challenge leaves me with something new to learn.</p>
         </div>
 
-        <div className="journey-track">
+        <div className="journey-track journey-track--animated">
+          <motion.svg
+            className="journey-circuit"
+            viewBox="0 0 1000 760"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.12 }}
+          >
+            <path className="journey-circuit-base" d="M500 12 C760 12 900 80 900 180 C900 280 730 300 500 300 C270 300 100 350 100 455 C100 560 270 600 500 600 C730 600 900 650 900 748" />
+            <motion.path
+              className="journey-circuit-progress"
+              d="M500 12 C760 12 900 80 900 180 C900 280 730 300 500 300 C270 300 100 350 100 455 C100 560 270 600 500 600 C730 600 900 650 900 748"
+              variants={{ hidden: { pathLength: 0, opacity: 0.3 }, visible: { pathLength: 1, opacity: 1, transition: { duration: 3.2, ease: "easeInOut" } } }}
+            />
+            {[{x:500,y:12},{x:900,y:180},{x:100,y:455},{x:900,y:748}].map((point, index) => (
+              <circle key={index} className="journey-circuit-node" cx={point.x} cy={point.y} r="10" />
+            ))}
+          </motion.svg>
           {[
             { number: "01", phase: "THE FOUNDATION", title: "BCA — Computer Applications", description: "Building my understanding of computer applications, programming fundamentals and how technology works." },
             { number: "02", phase: "FRONTEND EXPLORATION", title: "Bringing ideas to the browser", description: "Learning HTML, CSS and JavaScript, then exploring React to create responsive and interactive interfaces." },
@@ -1452,13 +637,13 @@ function App() {
 
 
       {/* BEHIND THE DEVELOPER */}
-      <section className="behind section" id="behind">
-        <div className="section-label">04 / BEHIND THE DEVELOPER</div>
+      <section className="behind section garage-section" id="behind">
+        <div className="section-label">04 / THE GARAGE — BEHIND THE DEVELOPER</div>
 
         <div className="behind-heading">
           <div>
-            <p className="behind-kicker">A REAL LOOK AT THE PROCESS</p>
-            <h2>NO FANCY<br />SETUP. <span>JUST</span><br />CONSISTENCY.</h2>
+            <p className="behind-kicker">OFF THE TRACK / INTO THE WORKSPACE</p>
+            <h2>NO FANCY<br />GARAGE. <span>JUST</span><br />CONSISTENCY.</h2>
           </div>
           <p className="behind-intro">
             Not every idea starts in a perfect workspace. Sometimes it starts
@@ -1510,23 +695,33 @@ function App() {
 
         <div className="behind-footnote">
           <span className="behind-live-dot" />
-          STARTED WITH WHAT I HAD. BUILDING WITH WHAT I LEARN.
+          STARTED WITH WHAT I HAD. STILL BUILDING. STILL MOVING.
         </div>
       </section>
 
       {/* PROJECTS */}
       <section className="projects section" id="projects">
-        <div className="section-label">05 / SELECTED WORK</div>
+        <div className="section-label">05 / THE GARAGE — PROJECT GRID</div>
 
-        <div className="projects-heading">
-          <h2>IDEAS INTO<br /><span>REALITY.</span></h2>
-          <p>
-            A collection of things I've designed,
-            developed and brought to life.
-          </p>
+        <div className="garage-intro">
+          <div className="garage-intro-copy">
+            <span className="garage-kicker">ANAS RACING // ENGINEERING BAY</span>
+            <h2>BUILT TO<br /><span>PERFORM.</span></h2>
+            <p>Ideas leave the drawing board here. Explore the systems I've designed, built and brought to life — each one a different engineering challenge.</p>
+          </div>
+          <div className="garage-status-panel" aria-label="Garage project statistics">
+            <div className="garage-status-head"><span>GARAGE STATUS</span><i /> <b>ALL SYSTEMS READY</b></div>
+            <div className="garage-stat-grid">
+              <div><strong>02</strong><small>PROJECTS</small></div>
+              <div><strong>01</strong><small>FULL-STACK SYSTEM</small></div>
+              <div><strong>02</strong><small>LIVE DEMO BUILDS</small></div>
+            </div>
+            <div className="garage-status-foot"><span>BUILD / TEST / ITERATE</span><span>DELHI · INDIA</span></div>
+          </div>
         </div>
 
-        <div className="project-list">
+        <div className="garage-grid-label"><span>01—02 / CURRENT LINE-UP</span><span>SELECT A MACHINE TO INSPECT</span></div>
+        <div className="project-list project-list--garage">
           {projects.map((project) => (
             <Fragment key={project.number}>
             <motion.article
@@ -1858,7 +1053,9 @@ function App() {
                 </button>
               </div>
 
-              {demoType === "studio7" ? <DemoDashboard /> : <AutoMartDemo />}
+              <Suspense fallback={<div style={{ padding: "32px", textAlign: "center", color: "#173c2b" }}>Loading interactive demo…</div>}>
+                {demoType === "studio7" ? <DemoDashboard /> : <AutoMartDemo />}
+              </Suspense>
             </motion.div>
           </motion.div>
         )}
@@ -1876,9 +1073,11 @@ function App() {
         <div className="footer-glow footer-glow--one" />
         <div className="footer-glow footer-glow--two" />
         <div className="footer-orbit" aria-hidden="true">A</div>
+        <div className="finish-line" aria-hidden="true"><span>FINISH LINE</span><i /></div>
 
         <div className="footer-content">
-          <div className="section-label">06 / THE NEXT CHAPTER</div>
+          <div className="section-label">06 / THE FINISH LINE</div>
+          <div className="footer-race-meta"><span>FINAL LAP / 2026</span><span>DRIVER: ANAS</span><span>STATUS: READY FOR THE NEXT BUILD</span></div>
           <span className="eyebrow">HAVE AN IDEA? <i className="availability-dot" /> OPEN TO OPPORTUNITIES</span>
 
           <motion.h2
@@ -1905,6 +1104,7 @@ function App() {
             </a>
           </Magnetic>
 
+          <div className="footer-social-heading">CONNECT / THE PADDOCK</div>
           <div className="socials">
             <a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a>
             <a href="https://linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a>
@@ -1915,7 +1115,7 @@ function App() {
 
         <div className="footer-bottom">
           <span>MUHAMMAD ANAS © 2026</span>
-          <span>BUILT WITH CURIOSITY.</span>
+          <span>BUILT WITH CURIOSITY. POWERED BY POSSIBILITY.</span>
           <a href="#home">BACK TO TOP ↑</a>
         </div>
       </motion.footer>
